@@ -82,7 +82,7 @@ Recordings in `multi_recordings.csv`:
 | No. 8 "Pathétique", Op. 13 | Barenboim, Levit, Gould, Brendel, Schiff, Hewitt, Greco, Korevaar (Jandó collected but excluded, see below) |
 | No. 3, Op. 2 No. 3 | Barenboim, Levit, Brendel, Gould, Lewis, Hewitt |
 | No. 17 "Tempest", Op. 31 No. 2 | Barenboim, Levit, Brendel, Gould, Schiff, Greco, Papadopoulos, Jumppanen |
-| No. 14 "Moonlight", Op. 27 No. 2 | Greco (Barenboim's is in the 32-sonata file) |
+| No. 14 "Moonlight", Op. 27 No. 2 | Greco, Levit (Barenboim's is in the 32-sonata file) |
 
 The sample deliberately mixes major-label, independent and lesser-known recordings.
 
@@ -129,16 +129,20 @@ Who writes each file, and what reads it. "Code" means it is generated; do not ed
 | `data/DATA_DICTIONARY.md` | Every column of the processed table, every processing decision, spot-check record | Claude Code | readers |
 | `data/processed/tracks.parquet`, `tracks.csv` | Tidy table: one row per movement of one recording (170 rows, 53 recordings) | `01_clean.py` | every later phase |
 | `analysis/01_clean.py` | Merge, tidy, validate | Claude Code | `run_all.py` |
+| `analysis/02_describe_bootstrap.py` | Step ratios (or bounds, if censored), Option A/B baseline, cluster bootstrap, leave-one-sonata-out, tail check (normal + Student-t) | Claude Code | `run_all.py` |
+| `analysis/outputs/step_ratios.csv` | One row per step, every non-excluded recording: plays before/after, ratio or bound, famous/in-baseline flags, direct-share bound, labels, opener flags, durations | script (above) | Fig. 1, Fig. 3, site §2 slider, table views, Phase 5 model |
+| `analysis/outputs/baseline.json` | Baseline median + 95% CI for Option A and B, leave-one-sonata-out range, rising-step counts, tail-fit params, SDs-from-baseline for every famous-touching step | script (above) | Fig. 1 baseline band, site §2, commentary |
+| `analysis/03_concentration.py` | Share/Gini/HHI per (work, focus movement) within the sample; lesser-known flag (< 50,000 movement-1 plays) | Claude Code | `run_all.py` |
+| `analysis/outputs/concentration.csv`, `concentration_summary.json` | Per-recording shares; per-group Gini/HHI/top-1/top-2 | script (above) | Fig. 4, site §4 |
+| `analysis/outputs/recordings_overview.csv` | Per-recording lesser-known flag, censoring summary | script (above) | Fig. 4, site §4, ethics discussion |
 | `prior_work/` | Lightning-talk chart and first model attempt (Nov 28), superseded; see its README | author + Claude (chat) | history only |
+
+**Phase 2 is a draft run:** it uses the *provisional* famous-movement list (decisions log), not yet Phase 4's outside-source one. Rerun `02_describe_bootstrap.py` with Phase 4's list before treating its baseline as final — the script is deterministic/seeded, so the rerun is cheap and nothing here is wasted. Not yet reviewed by Anirudh (see Status).
 
 ### Planned
 
 | File | What it will be | Read by |
 |---|---|---|
-| `analysis/02_describe_bootstrap.py` | Step ratios, baseline, bootstrap, tail check, sensitivity | `run_all.py` |
-| `analysis/outputs/step_ratios.csv` | One row per step, every recording: plays before/after, ratio or bound, famous flag, in-baseline flag, direct-share bound, labels, opener flags, durations | Fig. 1, Fig. 3, site §2 slider, table views, Phase 4 hit/miss test, Phase 5 model, site downloads |
-| `analysis/outputs/baseline.json` | Baseline median + interval, steps used and which famous list, count of rising steps, leave-one-sonata-out range, Option A vs. B comparison, how far each famous step sits from baseline (normal and Student-t) | Fig. 1 baseline band, site §2 slider default, numbers quoted on the site and in the commentary, deployment check |
-| `analysis/03_concentration.py` → `outputs/concentration.csv` | Share of plays per recording for famous movements and a non-famous comparison; Gini, HHI within the sample; recordings under 1,000 | Fig. 4, site §4 |
 | `analysis/04_famous_rule_musicbrainz.py` → `outputs/famous_rule.md` | Outside-source fame score per movement; query, date, matching logic, manual decisions | Phase 2 (replaces the provisional list), Phase 5 |
 | `analysis/05_model/` | Partial-pooling model, then state-space model; diagnostics | Fig. 6, site |
 | `site/` | Static website for GitHub Pages | readers |
@@ -184,6 +188,9 @@ The raw CSVs are unchanged (byte-identical to the files as delivered).
 | 2026-12-04 | **Direct-share bound** (≥ 1 − 1/ratio) added to Phase 2 | Model-free; settles the large ratios without priors |
 | 2026-12-04 | **Model: 4-hour cap, staged** — (1) partial-pooling model of log step ratios, (2) state-space model with recovery check first, (3) real-data fit; checkpoint at 2 h | Keeps a usable result at every stage and protects writing time |
 | 2026-12-04 | Repository public, named `mds-final-project`; project plan and private screenshots kept out of it | — |
+| 2026-12-04 (overnight) | **Lesser-known cutoff set at 50,000** movement-1 plays | Decided in conversation; unblocked Phase 3 |
+| 2026-12-04 (overnight) | **Phase 2/3 run with the provisional famous list**, labelled draft; will rerun Phase 2 once Phase 4 exists rather than holding Phase 2/3 until then | Scripts are reproducible, so the rerun is cheap; avoids blocking progress on a manual-review step |
+| 2026-12-04 (overnight) | `scipy` added as a dependency | Needed for the Student-t tail-check fit the plan already specified; not previously installed |
 
 ---
 
@@ -215,8 +222,8 @@ AI tools were used for code, data cleaning and documentation; the analytical wri
 
 - [x] Phase 0: repo setup
 - [x] Phase 1: clean & tidy, transcription spot-check
-- [ ] Phase 2: step ratios, baseline, cluster bootstrap
-- [ ] Phase 3: concentration across recordings
+- [x] Phase 2: step ratios, baseline, cluster bootstrap (**draft** — provisional famous list; not yet reviewed)
+- [x] Phase 3: concentration across recordings (not yet reviewed)
 - [ ] Phase 4: famous-movement rule (MusicBrainz)
 - [ ] Phase 5: model (stretch, staged)
 - [ ] Phase 6: figures

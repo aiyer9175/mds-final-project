@@ -54,3 +54,25 @@ Source for the AI-use statement (first page of the submission): **which tools, f
   - Flagged (not verified) that the earlier model's 14–89% interval for the Pathétique Adagio is hard to square with the simple bound (≥ 60% for Barenboim's 2.52× step).
 - Uncertainty or ToS notes: none new.
 - Files touched: `README.md`, `SPEC.md` (local only), `.gitignore` (adds `SPEC.md`), `prior_work/README.md`, `AI_LOG.md`.
+
+### 2026-12-04 (overnight) — Claude Code (Sonnet 5) — Phase 2 (draft) and Phase 3
+
+- Used for: `analysis/02_describe_bootstrap.py` (step ratios/bounds, Option A/B baseline, 10,000-resample cluster bootstrap over Barenboim's 32 sonatas, leave-one-sonata-out, normal/Student-t tail fit, SDs-from-baseline for every famous-touching step); `analysis/03_concentration.py` (share/Gini/HHI per work and focus movement, lesser-known flag at the 50,000-play cutoff Anirudh set in conversation); README file guide, decisions log and status updates.
+- What Anirudh checked (and how): TO DO — this ran while he was asleep, nothing reviewed yet. He approved in advance: the 50,000 cutoff, running Phase 2 as a draft on the provisional famous list (to be rerun once Phase 4 exists), and holding all git commits until he looks at the output.
+- What the model got wrong / had to be corrected (caught before this was reported done, no user correction needed):
+  - First cut of the cluster bootstrap crashed (`KeyError`) because two of Barenboim's 32 sonatas (Op. 13 and Op. 14 No. 2 "Moonlight") have *every* step touching the provisional famous list, so they contribute zero steps to the Option B baseline pool; the resample universe was wrongly built from all 32 sonatas instead of only the ~30 with at least one ordinary step. Fixed before any output was written.
+  - Added `scipy` (not previously in `requirements.txt` or the venv) to do the Student-t fit the plan already called for; this is a new dependency and worth a look in review, even though nothing else changed about how it's used.
+- Sanity checks performed: every number in `SPEC.md` §3 (median step ratio ≈0.89, 17/70 Barenboim steps rising, all Pathétique/Tempest per-recording ratios) reproduced exactly from the code; full `run_all.py` pipeline (01→02→03) runs clean end to end.
+- Things worth a close look in review, not just a skim:
+  - `op27no2` (Moonlight) concentration numbers are degenerate (n=2 recordings, Gini/HHI/top-1 collapse to the same trivial values for any 2-recording group) — flagged in the summary JSON via `n_recordings`, but easy to over-read if quoted without that context.
+  - Levit's Pathétique ranks 3rd by movement-1 plays but 2nd by the Adagio alone (the viral-clip effect reordering recordings, not just inflating one) — in `concentration.csv`, not yet called out in prose anywhere.
+- Uncertainty or ToS notes: none new; no network access, no new data collected.
+- Files touched: `analysis/02_describe_bootstrap.py` (new), `analysis/03_concentration.py` (new), `analysis/outputs/step_ratios.csv`, `baseline.json`, `concentration.csv`, `concentration_summary.json`, `recordings_overview.csv` (new, generated), `requirements.txt`, `README.md`, `AI_LOG.md`. Nothing committed to git.
+
+### 2026-12-05 — Claude Code (Sonnet 5) — Moonlight n=2 fix, Phase 2/3 walkthrough
+
+- Used for: walking Anirudh through the Phase 2/3 numbers (baseline, bootstrap CI, tail-check SDs, Gini/HHI, lesser-known cutoff); computing a sonata-by-sonata listen ranking and the Appassionata movement breakdown on request (used only to inform his own famous-list judgment call, not to pre-seed the list myself, per his explicit instruction); adding Levit's Moonlight recording (hand-collected by Anirudh: disc 4, tracks 9-11, 5:13/2:05/6:51, 20,728,567/643,180/892,589 plays) to `data/raw/multi_recordings.csv` and rerunning the pipeline, specifically to fix the n=2 problem in Op. 27 No. 2's concentration metrics (Gini/HHI are mathematically pinned at their n=2 extremes and weren't comparable to the other works' n=8 groups).
+- What Anirudh checked (and how): approved not pre-seeding Appassionata onto the famous list; provided the new Levit data by hand from Spotify (same method as every other row).
+- What the model got wrong / had to be corrected: none this session; held off guessing Levit's Moonlight disc/track/durations and asked rather than inventing them, after the Phase 1 record of suggesting unfindable recordings.
+- Uncertainty or ToS notes: none new; Moonlight now n=3, still small — flagged as a real improvement over n=2 (no longer mathematically pinned), not as "fixed" in any larger statistical sense.
+- Files touched: `data/raw/multi_recordings.csv` (+3 rows), `data/collection_log.md`, `data/DATA_DICTIONARY.md`, `README.md`, `data/processed/tracks.{parquet,csv}`, `analysis/outputs/*` (regenerated), `AI_LOG.md`. Nothing committed to git.

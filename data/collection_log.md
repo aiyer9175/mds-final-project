@@ -17,6 +17,10 @@
 - Schiff: Op. 2 No. 3 not found in search results
 - Gould: counts nearly identical to the 1980 "Nos. 1-3" album seen Nov 28 -> linked tracks likely share one count across releases
 
+## Op. 27 No. 2 "Moonlight" (2026-12-05)
+- Only Barenboim (32-sonata file) and Greco (found bundled with his Op. 13/Op. 31 No. 2 album) were collected on 2026-12-04 — too few for the Phase 3 concentration metrics (Gini/HHI are mathematically pinned at their extreme values with n=2).
+- Added: Levit 2019 (same Sony Classical box as his Op. 13/Op. 2 No. 3/Op. 31 No. 2 rows, disc 4 tracks 9-11), to get n=3.
+
 ## Op. 31 No. 2 "Tempest" (2026-12-04)
 - Search "beethoven sonata no. 17": mostly symphonies, cello sonatas, mood playlists ("Classical Music for Winter Relaxing"). Search "beethoven sonata tempest": a full page of real recordings. Both screenshots saved.
 - Included: Barenboim 1984, Greco 2023, Levit 2019, Brendel 2010 box, Gould Vol. 1 box, Schiff ECM Vol. V (live), Papadopoulos (Signum, 2026; I censored), Jumppanen (Ondine, 2016)

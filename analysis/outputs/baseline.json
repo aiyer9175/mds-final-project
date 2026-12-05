@@ -1,0 +1,295 @@
+{
+  "generated_by": "analysis/02_describe_bootstrap.py",
+  "famous_movement_list": "provisional (decisions log 2026-12-04); superseded by Phase 4 when run",
+  "baseline_scope": "Barenboim 1984, 32 sonatas (the only recording covering all sonata-to-sonata steps)",
+  "seed": 20261204,
+  "n_bootstrap": 10000,
+  "option_B": {
+    "n_steps": 65,
+    "median": 0.8920880102527501,
+    "ci95": [
+      0.8579486530731195,
+      0.9039043679194263
+    ],
+    "leave_one_sonata_out_range": [
+      0.8803719557226736,
+      0.8931361275228994
+    ]
+  },
+  "option_A": {
+    "n_steps": 67,
+    "median": 0.8818997340917725,
+    "ci95": [
+      0.8504541245542486,
+      0.9028966969558169
+    ]
+  },
+  "n_rising_of_70": 17,
+  "n_rising_of_65_ordinary": 14,
+  "tail_fit_log_ratio": {
+    "normal": {
+      "mu": -0.12763853313403153,
+      "sigma": 0.18533769269720984
+    },
+    "student_t": {
+      "df": 2.9681322761902207,
+      "loc": -0.12182512031680934,
+      "scale": 0.11515679996027664
+    },
+    "note": "Reported as SDs from the baseline fit, not as a p-value (decisions log)."
+  },
+  "famous_steps": [
+    {
+      "recording_id": "op13_barenboim",
+      "work": "op13",
+      "pianist": "Barenboim",
+      "step": "1\u21922",
+      "ratio": 2.5190345910318643,
+      "normal_sds": 5.67,
+      "student_t_sds": 9.08
+    },
+    {
+      "recording_id": "op13_barenboim",
+      "work": "op13",
+      "pianist": "Barenboim",
+      "step": "2\u21923",
+      "ratio": 0.43199101510707105,
+      "normal_sds": -3.84,
+      "student_t_sds": -6.23
+    },
+    {
+      "recording_id": "op13_brendel",
+      "work": "op13",
+      "pianist": "Brendel",
+      "step": "1\u21922",
+      "ratio": 1.5902681587192002,
+      "normal_sds": 3.19,
+      "student_t_sds": 5.09
+    },
+    {
+      "recording_id": "op13_brendel",
+      "work": "op13",
+      "pianist": "Brendel",
+      "step": "2\u21923",
+      "ratio": 0.37083452399270217,
+      "normal_sds": -4.66,
+      "student_t_sds": -7.56
+    },
+    {
+      "recording_id": "op13_gould",
+      "work": "op13",
+      "pianist": "Gould",
+      "step": "1\u21922",
+      "ratio": 13.953284784110188,
+      "normal_sds": 14.91,
+      "student_t_sds": 23.95
+    },
+    {
+      "recording_id": "op13_gould",
+      "work": "op13",
+      "pianist": "Gould",
+      "step": "2\u21923",
+      "ratio": 0.057772172058833775,
+      "normal_sds": -14.7,
+      "student_t_sds": -23.7
+    },
+    {
+      "recording_id": "op13_greco",
+      "work": "op13",
+      "pianist": "Greco",
+      "step": "1\u21922",
+      "ratio": 2.567031605040281,
+      "normal_sds": 5.78,
+      "student_t_sds": 9.24
+    },
+    {
+      "recording_id": "op13_greco",
+      "work": "op13",
+      "pianist": "Greco",
+      "step": "2\u21923",
+      "ratio": 0.35527480486038465,
+      "normal_sds": -4.89,
+      "student_t_sds": -7.93
+    },
+    {
+      "recording_id": "op13_korevaar",
+      "work": "op13",
+      "pianist": "Korevaar",
+      "step": "1\u21922",
+      "ratio": 4.439114391143911,
+      "normal_sds": 8.73,
+      "student_t_sds": 14.0
+    },
+    {
+      "recording_id": "op13_korevaar",
+      "work": "op13",
+      "pianist": "Korevaar",
+      "step": "2\u21923",
+      "ratio": 0.17921862011637574,
+      "normal_sds": -8.59,
+      "student_t_sds": -13.87
+    },
+    {
+      "recording_id": "op13_levit",
+      "work": "op13",
+      "pianist": "Levit",
+      "step": "1\u21922",
+      "ratio": 24.13824883864693,
+      "normal_sds": 17.87,
+      "student_t_sds": 28.71
+    },
+    {
+      "recording_id": "op13_levit",
+      "work": "op13",
+      "pianist": "Levit",
+      "step": "2\u21923",
+      "ratio": 0.032323718856446707,
+      "normal_sds": -17.83,
+      "student_t_sds": -28.74
+    },
+    {
+      "recording_id": "op13_schiff",
+      "work": "op13",
+      "pianist": "Schiff",
+      "step": "1\u21922",
+      "ratio": 5.9262597663970285,
+      "normal_sds": 10.29,
+      "student_t_sds": 16.51
+    },
+    {
+      "recording_id": "op13_schiff",
+      "work": "op13",
+      "pianist": "Schiff",
+      "step": "2\u21923",
+      "ratio": 0.11224269156118534,
+      "normal_sds": -11.11,
+      "student_t_sds": -17.93
+    },
+    {
+      "recording_id": "op27no2_barenboim",
+      "work": "op27no2",
+      "pianist": "Barenboim",
+      "step": "1\u21922",
+      "ratio": 0.1684624789475115,
+      "normal_sds": -8.92,
+      "student_t_sds": -14.41
+    },
+    {
+      "recording_id": "op27no2_barenboim",
+      "work": "op27no2",
+      "pianist": "Barenboim",
+      "step": "2\u21923",
+      "ratio": 2.453251891043977,
+      "normal_sds": 5.53,
+      "student_t_sds": 8.85
+    },
+    {
+      "recording_id": "op27no2_greco",
+      "work": "op27no2",
+      "pianist": "Greco",
+      "step": "1\u21922",
+      "ratio": 0.662149310508797,
+      "normal_sds": -1.54,
+      "student_t_sds": -2.52
+    },
+    {
+      "recording_id": "op27no2_greco",
+      "work": "op27no2",
+      "pianist": "Greco",
+      "step": "2\u21923",
+      "ratio": 0.9763016157989228,
+      "normal_sds": 0.56,
+      "student_t_sds": 0.85
+    },
+    {
+      "recording_id": "op27no2_levit",
+      "work": "op27no2",
+      "pianist": "Levit",
+      "step": "1\u21922",
+      "ratio": 0.031028676511984644,
+      "normal_sds": -18.05,
+      "student_t_sds": -29.1
+    },
+    {
+      "recording_id": "op27no2_levit",
+      "work": "op27no2",
+      "pianist": "Levit",
+      "step": "2\u21923",
+      "ratio": 1.3877748064305482,
+      "normal_sds": 2.46,
+      "student_t_sds": 3.9
+    },
+    {
+      "recording_id": "op31no2_barenboim",
+      "work": "op31no2",
+      "pianist": "Barenboim",
+      "step": "2\u21923",
+      "ratio": 5.582880482585903,
+      "normal_sds": 9.97,
+      "student_t_sds": 15.99
+    },
+    {
+      "recording_id": "op31no2_brendel",
+      "work": "op31no2",
+      "pianist": "Brendel",
+      "step": "2\u21923",
+      "ratio": 5.946053910404023,
+      "normal_sds": 10.31,
+      "student_t_sds": 16.54
+    },
+    {
+      "recording_id": "op31no2_gould",
+      "work": "op31no2",
+      "pianist": "Gould",
+      "step": "2\u21923",
+      "ratio": 6.512553529915576,
+      "normal_sds": 10.8,
+      "student_t_sds": 17.33
+    },
+    {
+      "recording_id": "op31no2_greco",
+      "work": "op31no2",
+      "pianist": "Greco",
+      "step": "2\u21923",
+      "ratio": 1.7570806100217864,
+      "normal_sds": 3.73,
+      "student_t_sds": 5.95
+    },
+    {
+      "recording_id": "op31no2_jumppanen",
+      "work": "op31no2",
+      "pianist": "Jumppanen",
+      "step": "2\u21923",
+      "ratio": 3.8171068427370947,
+      "normal_sds": 7.92,
+      "student_t_sds": 12.69
+    },
+    {
+      "recording_id": "op31no2_levit",
+      "work": "op31no2",
+      "pianist": "Levit",
+      "step": "2\u21923",
+      "ratio": 5.250845520568243,
+      "normal_sds": 9.64,
+      "student_t_sds": 15.46
+    },
+    {
+      "recording_id": "op31no2_papadopoulos",
+      "work": "op31no2",
+      "pianist": "Papadopoulos",
+      "step": "2\u21923",
+      "ratio": 0.15157093765341187,
+      "normal_sds": -9.49,
+      "student_t_sds": -15.33
+    },
+    {
+      "recording_id": "op31no2_schiff",
+      "work": "op31no2",
+      "pianist": "Schiff",
+      "step": "2\u21923",
+      "ratio": 110.72668518393063,
+      "normal_sds": 26.09,
+      "student_t_sds": 41.93
+    }
+  ]
+}

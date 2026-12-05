@@ -14,7 +14,7 @@ No Spotify data was collected by automation. Screenshots of every page used are 
 
 ## `processed/tracks.parquet` / `tracks.csv`
 
-Built by `analysis/01_clean.py`. One row per movement of one recording. 170 rows, 53 recordings.
+Built by `analysis/01_clean.py`. One row per movement of one recording. 173 rows, 54 recordings (Levit's Moonlight added 2026-12-05 to fix Phase 3's n=2 problem for Op. 27 No. 2).
 
 | Column | Type | Meaning |
 |---|---|---|
