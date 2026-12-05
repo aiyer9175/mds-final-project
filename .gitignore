@@ -1,0 +1,16 @@
+# Never publish: screenshots, raw interview notes
+private/
+# The handoff zip contains private/screenshots
+*.zip
+# Local planning document (kept off the public repo)
+SPEC.md
+
+# Python / env
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+*.swp

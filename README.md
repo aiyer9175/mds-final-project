@@ -1,0 +1,224 @@
+# mds-final-project — How Spotify counts a Beethoven sonata
+
+Data, code and (later) website for a data story about how Spotify counts multi-movement Beethoven piano sonatas track by track.
+
+- **Course:** UCLA MSC IND 155, Music and Data (Prof. Thomas Hodgson), final project
+- **Author:** Anirudh Iyer
+- **Deliverables:** data-story website (GitHub Pages), 1,000-word critical commentary (PDF, separate), this repository
+- **Deadline:** 2026-12-09
+
+This README is technical: what the data is, how it was collected, what the code does, the decisions made along the way, and how to reproduce it. The argument is made on the site and in the commentary, not here.
+
+**Contents:** [Working question](#working-question) · [Reproduce](#reproduce) · [Glossary](#glossary) · [Data](#data) · [File guide](#file-guide) · [What has been processed](#what-has-been-processed) · [Decisions log](#decisions-log) · [Planned phases](#planned-phases) · [Ethics, terms of service, privacy](#ethics-terms-of-service-privacy) · [AI use](#ai-use) · [Status](#status)
+
+---
+
+## Working question
+
+*When does a sonata stop being played from the beginning?* A sonata is one multi-movement work, but Spotify counts (and pays) by the track. The project looks at play counts movement by movement, across all 32 Beethoven sonatas in one recording and across several recordings of three works.
+
+**What this data cannot show:** why listeners start mid-sonata (choice, playlist placement, search, radio/autoplay); whether any individual listened to a whole work; anything about other platforms; what any pianist earns.
+
+---
+
+## Reproduce
+
+Requires Python ≥ 3.11.
+
+```bash
+uv venv .venv --python 3.12                                  # or: python -m venv .venv
+uv pip install --python .venv/bin/python -r requirements.txt  # or: .venv/bin/pip install -r requirements.txt
+.venv/bin/python run_all.py
+```
+
+`run_all.py` runs every `analysis/NN_*.py` script in order. Everything in `data/processed/` and `analysis/outputs/` is rebuilt from `data/raw/`; nothing downstream is edited by hand. Every random process is seeded.
+
+---
+
+## Glossary
+
+| Term | Meaning in this project |
+|---|---|
+| **Play** | Spotify's lifetime play count for a track, as shown in the Plays column of the desktop app. Spotify counts a play after 30 seconds of listening. Plays are not people. |
+| **Recording** | One pianist's recording of one sonata on one album (`recording_id`, e.g. `op13_levit`). |
+| **Step** | Going from one movement to the next within one recording, e.g. Pathétique I→II. A sonata with *n* movements has *n* − 1 steps; Barenboim's 32 sonatas have 70. |
+| **Step ratio** | plays of movement *k* ÷ plays of movement *k*−1. Below 1 = fewer plays than the movement before; above 1 = more. If either side is censored, only a bound is recorded, never a point value. |
+| **Baseline** | The typical step ratio for *ordinary* steps (steps not touching a famous movement): the yardstick famous steps are compared against. Reported as a median with a cluster-bootstrap interval. |
+| **Famous movement** | A single movement with an identity of its own, apart from its sonata. Defined *independently of play counts* (Phase 4); until then, a provisional list (see [Decisions log](#decisions-log)). |
+| **Named sonata** (`has_nickname`) | A sonata with a nickname (Pathétique, Waldstein, Appassionata, …). **Not the same as a famous movement:** a nickname on the whole sonata does not imply a single movement is played on its own (e.g. No. 12 "Funeral March": the march itself does not rise). Used separately. |
+| **Carry-over (ρ, rho)** | For a step *k*−1 → *k*: the fraction of movement *k*−1's counted plays that are followed by a counted play of movement *k*. Between 0 and 1. A lifetime average; it also absorbs background direct entry (shuffle, radio) into ordinary movements. |
+| **Direct entry (D)** | Plays of movement *k* that did not come from movement *k*−1 (search, playlists, radio, clicking straight to the movement). Model: plays(*k*) = ρ · plays(*k*−1) + D(*k*). |
+| **Direct-entry share** | D(*k*) ÷ plays(*k*): the fraction of a movement's plays that started there. |
+| **Direct-share bound** | If ρ ≤ 1, then direct-entry share ≥ 1 − 1/(step ratio). Needs no model. E.g. a 2.52× step ⇒ at least 60%; 24.1× ⇒ at least 96%. Assumes each counted play of *k*−1 leads to at most one counted play of *k* (repeat listening could break this). |
+| **Censored** | Spotify leaves the Plays cell blank under 1,000. The true value is somewhere in 0–999. Stored as missing with `censored = True`; never treated as 0, never dropped. |
+| **Album / disc opener** | Track 1 of disc 1 / track 1 of any disc. Opening tracks get extra plays from people pressing play on the album (e.g. Barenboim No. 1 I = 3.06M). |
+| **Label type** | `major` if the label named on the ℗ line is a Universal, Sony or Warner imprint; otherwise `independent`. |
+| **Lesser-known recording** | Defined by data, not reputation: first-movement plays below a cutoff (proposed 50,000; not yet decided). |
+| **Royalty threshold** | Since April 2024, a track needs 1,000 streams in the previous 12 months to earn recorded-music royalties on Spotify. A lifetime count under 1,000 implies under 1,000 in the last 12 months. |
+| **Cluster bootstrap** | Resampling whole *sonatas* (not individual steps) to get an interval for the baseline, because steps within one sonata are not independent. |
+| **Partial pooling** | In a hierarchical model, each recording's (or sonata's) estimate is a compromise between its own data and the group average, with the amount of pulling estimated from the data. Helps recordings with only 2 steps. |
+
+---
+
+## Data
+
+### Collection
+
+All Spotify play counts were **read by hand** from the Spotify desktop app (album pages, Plays column) on **2026-12-04**. No scraping, browser automation, unofficial APIs or third-party stream-count services were used. Screenshots of every page used are kept privately as evidence and are not published; the transcribed numbers are.
+
+Search terms and the reasons for including or excluding each recording are in [`data/collection_log.md`](data/collection_log.md).
+
+### Datasets
+
+| File | Contents |
+|---|---|
+| `barenboim_1984_all32.csv` | All 32 sonatas, every movement, one recording: Daniel Barenboim, *Beethoven: The Piano Sonatas* (Deutsche Grammophon, 1984). 102 tracks on 9 discs. |
+| `multi_recordings.csv` | Every movement of several recordings of three works, plus one extra Moonlight. |
+
+Recordings in `multi_recordings.csv`:
+
+| Work | Recordings |
+|---|---|
+| No. 8 "Pathétique", Op. 13 | Barenboim, Levit, Gould, Brendel, Schiff, Hewitt, Greco, Korevaar (Jandó collected but excluded, see below) |
+| No. 3, Op. 2 No. 3 | Barenboim, Levit, Brendel, Gould, Lewis, Hewitt |
+| No. 17 "Tempest", Op. 31 No. 2 | Barenboim, Levit, Brendel, Gould, Schiff, Greco, Papadopoulos, Jumppanen |
+| No. 14 "Moonlight", Op. 27 No. 2 | Greco (Barenboim's is in the 32-sonata file) |
+
+The sample deliberately mixes major-label, independent and lesser-known recordings.
+
+### Conventions
+
+- **Censoring:** `<1000` in the raw files = censored (see glossary).
+- **Label type** follows the label *as named on the ℗ line*. Hyperion is coded `independent` by this rule, though it was acquired by Universal in 2023 (to our understanding, not independently verified); outputs flag this.
+- **Exclusions:** rows whose notes contain `EXCLUDED` are kept in the data but not analysed.
+- **Durations** are stored in seconds.
+
+### Known data issues
+
+| Issue | Handling |
+|---|---|
+| **Jandó (Naxos, 1988) Pathétique:** track 1 is labelled "I. Grave" but plays the Adagio; tracks 1 and 2 show identical counts (7,180,117). Verified by listening. | Whole recording excluded; kept as a documented platform metadata error |
+| **Barenboim No. 6:** Spotify displays No. 5's movement titles on No. 6's tracks. | Correct titles used; counts and durations unaffected |
+| **Gould No. 3:** counts on the 1965 compilation are nearly identical to his 1980 "Nos. 1–3" album (302,789 vs. 302,435). | Spotify likely pools counts for linked tracks across releases. Noted, not over-claimed |
+| **Brendel 2010 box:** disc number not visible. | `disc` missing; does not affect analysis |
+| **Barenboim Pathétique I:** 2,284,303 (track page, Nov 28) → 2,294,323 (album page, Dec 4). | Album-page and track-page counts agree; counts grow over time. All analysis uses Dec 4 values |
+| **Album-start effect:** Barenboim No. 1 I (track 1 of the box) = 3.06M, far above other non-famous first movements. | Flagged with `is_album_opener` / `is_disc_opener` |
+| **Live recordings:** Schiff (ECM Vol. II and Vol. V). | Flagged `live`; included |
+| **Papadopoulos (Signum, released 2026-05-29):** Tempest I censored; the finale does not rise. | Reported as an exception; very new release |
+| **Hewitt (Hyperion, 2007):** only Pathétique II (1,057) and Op. 28 III (27,853) are above 1,000 on the whole album. | Censored values kept as censored |
+
+---
+
+## File guide
+
+Who writes each file, and what reads it. "Code" means it is generated; do not edit by hand.
+
+### Existing
+
+| File | What it is | Written by | Read by |
+|---|---|---|---|
+| `README.md` | This file | Claude Code; reviewed by author | readers |
+| `AI_LOG.md` | Running log of AI-tool use, including errors | Claude Code after each session; edited by author | source for the AI-use statement |
+| `run_all.py` | Runs every `analysis/NN_*.py` in order | Claude Code | you, to reproduce |
+| `requirements.txt` | Python dependencies | Claude Code | `pip` / `uv` |
+| `data/raw/barenboim_1984_all32.csv` | Raw counts, all 32 sonatas (Barenboim) | author, by hand | `01_clean.py` |
+| `data/raw/multi_recordings.csv` | Raw counts, several recordings of three works | author, by hand | `01_clean.py` |
+| `data/raw/CORRECTIONS.md` | Any correction to raw values, with reason (none so far) | author / Claude Code | `01_clean.py` (applies them) |
+| `data/raw/musicbrainz_cache/` | Cached MusicBrainz responses (empty until Phase 4) | `04_…py` | `04_…py` |
+| `data/collection_log.md` | Search terms, inclusion/exclusion decisions | author | readers |
+| `data/DATA_DICTIONARY.md` | Every column of the processed table, every processing decision, spot-check record | Claude Code | readers |
+| `data/processed/tracks.parquet`, `tracks.csv` | Tidy table: one row per movement of one recording (170 rows, 53 recordings) | `01_clean.py` | every later phase |
+| `analysis/01_clean.py` | Merge, tidy, validate | Claude Code | `run_all.py` |
+| `prior_work/` | Lightning-talk chart and first model attempt (Nov 28), superseded; see its README | author + Claude (chat) | history only |
+
+### Planned
+
+| File | What it will be | Read by |
+|---|---|---|
+| `analysis/02_describe_bootstrap.py` | Step ratios, baseline, bootstrap, tail check, sensitivity | `run_all.py` |
+| `analysis/outputs/step_ratios.csv` | One row per step, every recording: plays before/after, ratio or bound, famous flag, in-baseline flag, direct-share bound, labels, opener flags, durations | Fig. 1, Fig. 3, site §2 slider, table views, Phase 4 hit/miss test, Phase 5 model, site downloads |
+| `analysis/outputs/baseline.json` | Baseline median + interval, steps used and which famous list, count of rising steps, leave-one-sonata-out range, Option A vs. B comparison, how far each famous step sits from baseline (normal and Student-t) | Fig. 1 baseline band, site §2 slider default, numbers quoted on the site and in the commentary, deployment check |
+| `analysis/03_concentration.py` → `outputs/concentration.csv` | Share of plays per recording for famous movements and a non-famous comparison; Gini, HHI within the sample; recordings under 1,000 | Fig. 4, site §4 |
+| `analysis/04_famous_rule_musicbrainz.py` → `outputs/famous_rule.md` | Outside-source fame score per movement; query, date, matching logic, manual decisions | Phase 2 (replaces the provisional list), Phase 5 |
+| `analysis/05_model/` | Partial-pooling model, then state-space model; diagnostics | Fig. 6, site |
+| `site/` | Static website for GitHub Pages | readers |
+
+---
+
+## What has been processed
+
+### Phase 1: `analysis/01_clean.py` (done)
+
+Produces `data/processed/tracks.{parquet,csv}`. Full column list in [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md).
+
+1. Loads both raw CSVs as text (no silent type coercion).
+2. Standardizes Barenboim's pianist and album names across the two files; assigns opus codes (`op13`, `op31no2`, …) and sonata numbers.
+3. Removes the 10 Barenboim rows that appear in both files, after asserting they agree on disc, track, duration and plays.
+4. Parses durations to seconds and plays to numbers; `<1000` → censored.
+5. Flags exclusions (per recording), live recordings, the Hyperion caveat, and album/disc openers. Reuses Barenboim's movement titles for other recordings of the same work.
+
+Checks that run on every build (the script stops if any fails):
+- every recording has movements 1..*n*, in order, on consecutive tracks of a single disc;
+- no duplicate movements or album positions;
+- every duration parses; every visible play count is an integer ≥ 1,000;
+- one label/album/year per recording; `label_type` is `major` or `independent`;
+- all 70 Barenboim step ratios recomputed from plays match the raw file's `step_ratio` column.
+
+The raw CSVs are unchanged (byte-identical to the files as delivered).
+
+### Transcription spot-check
+
+112 of 170 rows (all 102 Barenboim rows, plus Korevaar Op. 13, Gould Op. 2 No. 3, Schiff Op. 31 No. 2) were checked against the private screenshots: **0 discrepancies** in plays or durations. The remaining recordings are listed in the data dictionary as not yet checked.
+
+---
+
+## Decisions log
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-12-04 | Jandó Pathétique excluded as a **whole recording** (raw notes flag only tracks 1–2) | Its step ratios are meaningless once tracks 1–2 are unusable |
+| 2026-12-04 | Barenboim rows present in both raw files kept once (from the 32-sonata file) | Asserted identical first |
+| 2026-12-04 | **Provisional famous-movement list:** Pathétique II, Moonlight I and III, Tempest III | Movements with a standalone identity. Chosen after the counts had been seen, so provisional; replaced by the Phase 4 outside-source rule |
+| 2026-12-04 | **Baseline excludes any step touching a famous movement** (into or out of it), "Option B": 65 of Barenboim's 70 steps. "Option A" (only steps into a famous movement, 67 steps) reported as a sensitivity check | The step after a spike is also distorted (Moonlight I→II 0.17×, Pathétique II→III 0.43×); leaving it in would make the baseline noisier and famous steps look less unusual |
+| 2026-12-04 | Named sonatas (`has_nickname`) kept separate from famous movements | A nickname on the sonata does not predict a single-movement rise (No. 12 "Funeral March": 0.86×) |
+| 2026-12-04 | **Direct-share bound** (≥ 1 − 1/ratio) added to Phase 2 | Model-free; settles the large ratios without priors |
+| 2026-12-04 | **Model: 4-hour cap, staged** — (1) partial-pooling model of log step ratios, (2) state-space model with recovery check first, (3) real-data fit; checkpoint at 2 h | Keeps a usable result at every stage and protects writing time |
+| 2026-12-04 | Repository public, named `mds-final-project`; project plan and private screenshots kept out of it | — |
+
+---
+
+## Planned phases
+
+| Phase | Method |
+|---|---|
+| 2 | Step ratios (bounds where censored) and direct-share bounds for every recording. Baseline median over ordinary steps with a cluster bootstrap (10,000 resamples of sonatas, seeded). Tail check: normal and Student-t fits on log ratios; how many SDs each famous step sits from the baseline (presented as "far outside ordinary variation", not as a p-value). Leave-one-sonata-out sensitivity; Option A vs. B. |
+| 3 | Concentration across recordings for Pathétique II, Tempest III, and No. 3 I (comparison): shares, top-1/top-2, Gini, HHI *within the collected sample*; recordings under the 1,000-stream threshold. |
+| 4 | Famous-movement rule from MusicBrainz: how many greatest-hits compilations include each movement on its own. ≤ 1 request/s, generic User-Agent, cached. Then test whether the score predicts which steps rise, reporting hits and misses. |
+| 5 (stretch) | See the staged model in the decisions log. Validation before reporting: recovery check on simulated data, prior predictive check, 0 divergences / r̂ < 1.01 / ESS > 400, posterior predictive check, prior sensitivity on ρ. If identification fails, the diagnostics are the deliverable. |
+| 6 | Static figures (PNG + SVG + JSON), colorblind-safe, each with a table view. |
+| 7 | Static website (plain HTML/CSS/JS), phone-friendly, no Spotify embeds or external data calls. |
+
+---
+
+## Ethics, terms of service, privacy
+
+- **Spotify:** no automated access of any kind; all numbers transcribed by hand.
+- **MusicBrainz (Phase 4):** public API, rate-limited to ≤ 1 request/second, generic descriptive User-Agent, responses cached locally.
+- **Private material:** screenshots and interview notes are excluded from the repository. Interviewees (if any) are anonymized (P1, P2, …) and quoted only with consent.
+- **Scope of claims:** concentration figures are "among the recordings collected", not platform-wide. Play counts are not treated as listener intent or income.
+
+## AI use
+
+AI tools were used for code, data cleaning and documentation; the analytical writing is the author's own. Every session is logged in [`AI_LOG.md`](AI_LOG.md), including errors the tools made.
+
+## Status
+
+- [x] Phase 0: repo setup
+- [x] Phase 1: clean & tidy, transcription spot-check
+- [ ] Phase 2: step ratios, baseline, cluster bootstrap
+- [ ] Phase 3: concentration across recordings
+- [ ] Phase 4: famous-movement rule (MusicBrainz)
+- [ ] Phase 5: model (stretch, staged)
+- [ ] Phase 6: figures
+- [ ] Phase 7: website
+- [ ] Phase 8: polish, logged-out link test

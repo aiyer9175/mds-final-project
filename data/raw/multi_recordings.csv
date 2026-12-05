@@ -1,0 +1,79 @@
+work,pianist,album,album_year,disc,track,movement,duration,plays,date_checked,notes,label,label_type,label_source
+op13,Barenboim,Beethoven: The Piano Sonatas,1984,2,11,1,9:29,2294323,2026-12-04,from full 32-sonata collection,Deutsche Grammophon,major,cover/user-confirmed
+op13,Barenboim,Beethoven: The Piano Sonatas,1984,2,12,2,5:20,5779479,2026-12-04,,Deutsche Grammophon,major,cover/user-confirmed
+op13,Barenboim,Beethoven: The Piano Sonatas,1984,2,13,3,4:48,2496683,2026-12-04,,Deutsche Grammophon,major,cover/user-confirmed
+op13,Brendel,Beethoven: Complete Piano Sonatas & Concertos,2010,?,11,1,9:40,457714,2026-12-04,same box as his Op. 2 No. 3; disc number needed,Decca,major,cover/user-confirmed
+op13,Brendel,Beethoven: Complete Piano Sonatas & Concertos,2010,?,12,2,5:17,727888,2026-12-04,,Decca,major,cover/user-confirmed
+op13,Brendel,Beethoven: Complete Piano Sonatas & Concertos,2010,?,13,3,4:32,269926,2026-12-04,,Decca,major,cover/user-confirmed
+op13,Gould,Beethoven: Piano Sonatas Nos. 8-10 (Gould Remastered),1967,1,1,1,6:04,298254,2026-12-04,sonata opens album,Sony Classical (orig. Columbia),major,cover/user-confirmed
+op13,Gould,Beethoven: Piano Sonatas Nos. 8-10 (Gould Remastered),1967,1,2,2,4:45,4161623,2026-12-04,,Sony Classical (orig. Columbia),major,cover/user-confirmed
+op13,Gould,Beethoven: Piano Sonatas Nos. 8-10 (Gould Remastered),1967,1,3,3,3:43,240426,2026-12-04,,Sony Classical (orig. Columbia),major,cover/user-confirmed
+op13,Greco,Beethoven: Piano Sonatas No. 8 No. 14 & No. 17,2023,1,1,1,9:23,4841,2026-12-04,sonata opens album,OnClassical,independent,(P) line
+op13,Greco,Beethoven: Piano Sonatas No. 8 No. 14 & No. 17,2023,1,2,2,5:22,12427,2026-12-04,,OnClassical,independent,(P) line
+op13,Greco,Beethoven: Piano Sonatas No. 8 No. 14 & No. 17,2023,1,3,3,4:50,4415,2026-12-04,,OnClassical,independent,(P) line
+op13,Hewitt,Beethoven: Piano Sonatas Op. 13 Op. 28 & Op. 2/3,2007,1,5,1,11:21,<1000,2026-12-04,blank in Plays column (censored); Hyperion 2007; album opens with Op. 28,Hyperion Records,independent,(P) line; Universal acquired Hyperion 2023 per our understanding
+op13,Hewitt,Beethoven: Piano Sonatas Op. 13 Op. 28 & Op. 2/3,2007,1,6,2,5:13,1057,2026-12-04,only Pathetique movement above 1000,Hyperion Records,independent,(P) line; Universal acquired Hyperion 2023 per our understanding
+op13,Hewitt,Beethoven: Piano Sonatas Op. 13 Op. 28 & Op. 2/3,2007,1,7,3,5:02,<1000,2026-12-04,blank (censored),Hyperion Records,independent,(P) line; Universal acquired Hyperion 2023 per our understanding
+op13,Jando,Beethoven: Piano Sonatas Nos. 8 14 and 23,1988,1,1,1,4:45,7180117,2026-12-04,EXCLUDED: tracks 1 and 2 both play the Adagio (II); track 1 is mislabeled as I. Grave; identical play counts (user verified by listening 2026-12-04),Naxos,independent,cover
+op13,Jando,Beethoven: Piano Sonatas Nos. 8 14 and 23,1988,1,2,2,4:46,7180117,2026-12-04,EXCLUDED: tracks 1 and 2 both play the Adagio (II); track 1 is mislabeled as I. Grave; identical play counts (user verified by listening 2026-12-04),Naxos,independent,cover
+op13,Jando,Beethoven: Piano Sonatas Nos. 8 14 and 23,1988,1,3,3,4:30,901927,2026-12-04,,Naxos,independent,cover
+op13,Korevaar,Beethoven: Piano Sonata No. 8 Op. 13 Pathetique (single),2025,1,1,1,8:35,1355,2026-12-04,single; label logo Prospero (check ℗),Prospero,independent,"(P) line, user-confirmed"
+op13,Korevaar,Beethoven: Piano Sonata No. 8 Op. 13 Pathetique (single),2025,1,2,2,4:55,6015,2026-12-04,,Prospero,independent,"(P) line, user-confirmed"
+op13,Korevaar,Beethoven: Piano Sonata No. 8 Op. 13 Pathetique (single),2025,1,3,3,4:43,1078,2026-12-04,,Prospero,independent,"(P) line, user-confirmed"
+op13,Levit,Beethoven: The Complete Piano Sonatas,2019,3,1,1,8:38,496619,2026-12-04,sonata opens disc 3,Sony Classical,major,cover/user-confirmed
+op13,Levit,Beethoven: The Complete Piano Sonatas,2019,3,2,2,5:03,11987513,2026-12-04,,Sony Classical,major,cover/user-confirmed
+op13,Levit,Beethoven: The Complete Piano Sonatas,2019,3,3,3,4:11,387481,2026-12-04,,Sony Classical,major,cover/user-confirmed
+op13,Schiff,Beethoven: The Piano Sonatas Volume II (Live),2006,1,11,1,10:16,2238927,2026-12-04,live Tonhalle Zurich 2004; ECM; sonata closes album (tracks 11-13),ECM,independent,cover/user-confirmed
+op13,Schiff,Beethoven: The Piano Sonatas Volume II (Live),2006,1,12,2,5:14,13268463,2026-12-04,,ECM,independent,cover/user-confirmed
+op13,Schiff,Beethoven: The Piano Sonatas Volume II (Live),2006,1,13,3,4:25,1489288,2026-12-04,,ECM,independent,cover/user-confirmed
+op27no2,Greco,Beethoven: Piano Sonatas No. 8 No. 14 & No. 17,2023,1,4,1,5:59,4206,2026-12-04,,OnClassical,independent,(P) line
+op27no2,Greco,Beethoven: Piano Sonatas No. 8 No. 14 & No. 17,2023,1,5,2,2:15,2785,2026-12-04,,OnClassical,independent,(P) line
+op27no2,Greco,Beethoven: Piano Sonatas No. 8 No. 14 & No. 17,2023,1,6,3,7:59,2719,2026-12-04,,OnClassical,independent,(P) line
+op2no3,Barenboim,Beethoven: The Piano Sonatas,1984,1,9,1,10:23,804538,2026-12-04,from full 32-sonata collection,Deutsche Grammophon,major,cover/user-confirmed
+op2no3,Barenboim,Beethoven: The Piano Sonatas,1984,1,10,2,8:31,728796,2026-12-04,,Deutsche Grammophon,major,cover/user-confirmed
+op2no3,Barenboim,Beethoven: The Piano Sonatas,1984,1,11,3,2:47,597488,2026-12-04,,Deutsche Grammophon,major,cover/user-confirmed
+op2no3,Barenboim,Beethoven: The Piano Sonatas,1984,1,12,4,5:11,565941,2026-12-04,,Deutsche Grammophon,major,cover/user-confirmed
+op2no3,Brendel,Beethoven: Complete Piano Sonatas & Concertos,2010,?,1,1,10:19,226429,2026-12-04,opens a disc (disc number not visible),Decca,major,cover/user-confirmed
+op2no3,Brendel,Beethoven: Complete Piano Sonatas & Concertos,2010,?,2,2,7:34,198923,2026-12-04,,Decca,major,cover/user-confirmed
+op2no3,Brendel,Beethoven: Complete Piano Sonatas & Concertos,2010,?,3,3,3:08,167218,2026-12-04,,Decca,major,cover/user-confirmed
+op2no3,Brendel,Beethoven: Complete Piano Sonatas & Concertos,2010,?,4,4,5:16,164301,2026-12-04,,Decca,major,cover/user-confirmed
+op2no3,Gould,Glenn Gould plays Beethoven: Piano Sonatas Nos. 1-3; 5-10; 12-14; 15-18; 23; 30-32,1965,1,9,1,7:31,302789,2026-12-04,different album from his Op. 13 (1967 Nos. 8-10); counts nearly identical to the 1980 Nos. 1-3 album seen Nov 28 -> Spotify likely pools linked tracks,Sony Classical,major,cover
+op2no3,Gould,Glenn Gould plays Beethoven: Piano Sonatas Nos. 1-3; 5-10; 12-14; 15-18; 23; 30-32,1965,1,10,2,12:48,205950,2026-12-04,,Sony Classical,major,cover
+op2no3,Gould,Glenn Gould plays Beethoven: Piano Sonatas Nos. 1-3; 5-10; 12-14; 15-18; 23; 30-32,1965,1,11,3,3:30,146942,2026-12-04,,Sony Classical,major,cover
+op2no3,Gould,Glenn Gould plays Beethoven: Piano Sonatas Nos. 1-3; 5-10; 12-14; 15-18; 23; 30-32,1965,1,12,4,5:28,142397,2026-12-04,,Sony Classical,major,cover
+op2no3,Hewitt,Beethoven: Piano Sonatas Op. 13 Op. 28 & Op. 2/3,2007,1,8,1,10:38,<1000,2026-12-04,blank (censored),Hyperion Records,independent,(P) line; Universal acquired Hyperion 2023 per our understanding
+op2no3,Hewitt,Beethoven: Piano Sonatas Op. 13 Op. 28 & Op. 2/3,2007,1,9,2,7:55,<1000,2026-12-04,blank (censored),Hyperion Records,independent,(P) line; Universal acquired Hyperion 2023 per our understanding
+op2no3,Hewitt,Beethoven: Piano Sonatas Op. 13 Op. 28 & Op. 2/3,2007,1,10,3,3:33,<1000,2026-12-04,blank (censored),Hyperion Records,independent,(P) line; Universal acquired Hyperion 2023 per our understanding
+op2no3,Hewitt,Beethoven: Piano Sonatas Op. 13 Op. 28 & Op. 2/3,2007,1,11,4,5:36,<1000,2026-12-04,blank (censored),Hyperion Records,independent,(P) line; Universal acquired Hyperion 2023 per our understanding
+op2no3,Levit,Beethoven: The Complete Piano Sonatas,2019,1,9,1,9:40,437571,2026-12-04,after Nos. 1-2 on disc 1,Sony Classical,major,cover/user-confirmed
+op2no3,Levit,Beethoven: The Complete Piano Sonatas,2019,1,10,2,7:47,398421,2026-12-04,,Sony Classical,major,cover/user-confirmed
+op2no3,Levit,Beethoven: The Complete Piano Sonatas,2019,1,11,3,3:04,334235,2026-12-04,,Sony Classical,major,cover/user-confirmed
+op2no3,Levit,Beethoven: The Complete Piano Sonatas,2019,1,12,4,5:15,342465,2026-12-04,,Sony Classical,major,cover/user-confirmed
+op2no3,Lewis,"Beethoven: Piano Sonatas, Vol. 3",2007,1,9,1,10:36,458405,2026-12-04,after Nos. 1-2 on disc 1; this volume has no Op. 13,harmonia mundi s.a.,independent,"(P) line, user-confirmed"
+op2no3,Lewis,"Beethoven: Piano Sonatas, Vol. 3",2007,1,10,2,7:13,445160,2026-12-04,,harmonia mundi s.a.,independent,"(P) line, user-confirmed"
+op2no3,Lewis,"Beethoven: Piano Sonatas, Vol. 3",2007,1,11,3,3:22,380825,2026-12-04,,harmonia mundi s.a.,independent,"(P) line, user-confirmed"
+op2no3,Lewis,"Beethoven: Piano Sonatas, Vol. 3",2007,1,12,4,5:36,353873,2026-12-04,,harmonia mundi s.a.,independent,"(P) line, user-confirmed"
+op31no2,Barenboim,Beethoven: The Piano Sonatas,1984,5,8,1,8:47,446815,2026-12-04,from full 32-sonata collection,Deutsche Grammophon,major,cover/user-confirmed
+op31no2,Barenboim,Beethoven: The Piano Sonatas,1984,5,9,2,8:43,312649,2026-12-04,,Deutsche Grammophon,major,cover/user-confirmed
+op31no2,Barenboim,Beethoven: The Piano Sonatas,1984,5,10,3,6:57,1745482,2026-12-04,,Deutsche Grammophon,major,cover/user-confirmed
+op31no2,Brendel,Beethoven: Complete Piano Sonatas & Concertos,2010,?,4,1,8:54,275547,2026-12-04,,Decca,major,cover/user-confirmed
+op31no2,Brendel,Beethoven: Complete Piano Sonatas & Concertos,2010,?,5,2,8:29,476383,2026-12-04,,Decca,major,cover/user-confirmed
+op31no2,Brendel,Beethoven: Complete Piano Sonatas & Concertos,2010,?,6,3,6:44,2832599,2026-12-04,,Decca,major,cover/user-confirmed
+op31no2,Gould,Glenn Gould plays Beethoven: Piano Sonatas Nos. 1-3; 5-10; 12-14; 15-18; 23; 30-32,1965,5,4,1,7:12,116173,2026-12-04,,Sony Classical,major,cover
+op31no2,Gould,Glenn Gould plays Beethoven: Piano Sonatas Nos. 1-3; 5-10; 12-14; 15-18; 23; 30-32,1965,5,5,2,8:48,81730,2026-12-04,,Sony Classical,major,cover
+op31no2,Gould,Glenn Gould plays Beethoven: Piano Sonatas Nos. 1-3; 5-10; 12-14; 15-18; 23; 30-32,1965,5,6,3,4:33,532271,2026-12-04,,Sony Classical,major,cover
+op31no2,Greco,Beethoven: Piano Sonatas No. 8 No. 14 & No. 17,2023,1,8,1,9:11,2245,2026-12-04,track 7 is Rondo a capriccio Op. 129 (2584 plays),OnClassical,independent,(P) line
+op31no2,Greco,Beethoven: Piano Sonatas No. 8 No. 14 & No. 17,2023,1,9,2,7:50,1836,2026-12-04,,OnClassical,independent,(P) line
+op31no2,Greco,Beethoven: Piano Sonatas No. 8 No. 14 & No. 17,2023,1,10,3,6:39,3226,2026-12-04,,OnClassical,independent,(P) line
+op31no2,Jumppanen,"Beethoven: Piano Sonatas, Opp. 31, 78, 79, 81a & 90",2016,1,4,1,9:10,39857,2026-12-04,,Ondine,independent,cover
+op31no2,Jumppanen,"Beethoven: Piano Sonatas, Opp. 31, 78, 79, 81a & 90",2016,1,5,2,8:23,33320,2026-12-04,,Ondine,independent,cover
+op31no2,Jumppanen,"Beethoven: Piano Sonatas, Opp. 31, 78, 79, 81a & 90",2016,1,6,3,6:55,127186,2026-12-04,,Ondine,independent,cover
+op31no2,Levit,Beethoven: The Complete Piano Sonatas,2019,5,4,1,8:50,183794,2026-12-04,,Sony Classical,major,cover/user-confirmed
+op31no2,Levit,Beethoven: The Complete Piano Sonatas,2019,5,5,2,8:50,150499,2026-12-04,,Sony Classical,major,cover/user-confirmed
+op31no2,Levit,Beethoven: The Complete Piano Sonatas,2019,5,6,3,5:51,790247,2026-12-04,,Sony Classical,major,cover/user-confirmed
+op31no2,Papadopoulos,"Beethoven: Piano Sonatas Opus 31, Nos 1, 2 & 3",2026,1,4,1,9:09,<1000,2026-12-04,released 2026-05-29; I blank (censored),Signum Records,independent,(P) line
+op31no2,Papadopoulos,"Beethoven: Piano Sonatas Opus 31, Nos 1, 2 & 3",2026,1,5,2,10:01,8148,2026-12-04,,Signum Records,independent,(P) line
+op31no2,Papadopoulos,"Beethoven: Piano Sonatas Opus 31, Nos 1, 2 & 3",2026,1,6,3,7:02,1235,2026-12-04,,Signum Records,independent,(P) line
+op31no2,Schiff,"Beethoven: The Piano Sonatas, Volume V (Live)",2007,1,4,1,8:47,273130,2026-12-04,live Tonhalle Zurich 2005,ECM,independent,cover/user-confirmed
+op31no2,Schiff,"Beethoven: The Piano Sonatas, Volume V (Live)",2007,1,5,2,8:14,221415,2026-12-04,,ECM,independent,cover/user-confirmed
+op31no2,Schiff,"Beethoven: The Piano Sonatas, Volume V (Live)",2007,1,6,3,7:37,24516549,2026-12-04,,ECM,independent,cover/user-confirmed
