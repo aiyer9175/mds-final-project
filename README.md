@@ -44,7 +44,7 @@ uv pip install --python .venv/bin/python -r requirements.txt  # or: .venv/bin/pi
 | **Step** | Going from one movement to the next within one recording, e.g. Pathétique I→II. A sonata with *n* movements has *n* − 1 steps; Barenboim's 32 sonatas have 70. |
 | **Step ratio** | plays of movement *k* ÷ plays of movement *k*−1. Below 1 = fewer plays than the movement before; above 1 = more. If either side is censored, only a bound is recorded, never a point value. |
 | **Baseline** | The typical step ratio for *ordinary* steps (steps not touching a famous movement): the yardstick famous steps are compared against. Reported as a median with a cluster-bootstrap interval. |
-| **Famous movement** | A single movement with an identity of its own, apart from its sonata. Defined *independently of play counts* (Phase 4); until then, a provisional list (see [Decisions log](#decisions-log)). |
+| **Famous movement** | A single movement with an identity of its own, apart from its sonata. List: Pathétique II, Moonlight I & III, Tempest III (see [Decisions log](#decisions-log)). Phase 4 (MusicBrainz, independent of play counts) strongly corroborates three of these — but not Tempest III, which this project treats as **platform-driven fame** (one recording's play count, not an enduring recorded-canon presence) rather than **canonical fame** (Moonlight/Pathétique: independently the most-recorded movements in the whole 32-sonata set). Both count as "famous" for the baseline exclusion; the distinction is about *why*, not *whether*. |
 | **Named sonata** (`has_nickname`) | A sonata with a nickname (Pathétique, Waldstein, Appassionata, …). **Not the same as a famous movement:** a nickname on the whole sonata does not imply a single movement is played on its own (e.g. No. 12 "Funeral March": the march itself does not rise). Used separately. |
 | **Carry-over (ρ, rho)** | For a step *k*−1 → *k*: the fraction of movement *k*−1's counted plays that are followed by a counted play of movement *k*. Between 0 and 1. A lifetime average; it also absorbs background direct entry (shuffle, radio) into ordinary movements. |
 | **Direct entry (D)** | Plays of movement *k* that did not come from movement *k*−1 (search, playlists, radio, clicking straight to the movement). Model: plays(*k*) = ρ · plays(*k*−1) + D(*k*). |
@@ -124,7 +124,6 @@ Who writes each file, and what reads it. "Code" means it is generated; do not ed
 | `data/raw/barenboim_1984_all32.csv` | Raw counts, all 32 sonatas (Barenboim) | author, by hand | `01_clean.py` |
 | `data/raw/multi_recordings.csv` | Raw counts, several recordings of three works | author, by hand | `01_clean.py` |
 | `data/raw/CORRECTIONS.md` | Any correction to raw values, with reason (none so far) | author / Claude Code | `01_clean.py` (applies them) |
-| `data/raw/musicbrainz_cache/` | Cached MusicBrainz responses (empty until Phase 4) | `04_…py` | `04_…py` |
 | `data/collection_log.md` | Search terms, inclusion/exclusion decisions | author | readers |
 | `data/DATA_DICTIONARY.md` | Every column of the processed table, every processing decision, spot-check record | Claude Code | readers |
 | `data/processed/tracks.parquet`, `tracks.csv` | Tidy table: one row per movement of one recording (170 rows, 53 recordings) | `01_clean.py` | every later phase |
@@ -135,15 +134,19 @@ Who writes each file, and what reads it. "Code" means it is generated; do not ed
 | `analysis/03_concentration.py` | Share/Gini/HHI per (work, focus movement) within the sample; lesser-known flag (< 50,000 movement-1 plays) | Claude Code | `run_all.py` |
 | `analysis/outputs/concentration.csv`, `concentration_summary.json` | Per-recording shares; per-group Gini/HHI/top-1/top-2 | script (above) | Fig. 4, site §4 |
 | `analysis/outputs/recordings_overview.csv` | Per-recording lesser-known flag, censoring summary | script (above) | Fig. 4, site §4, ethics discussion |
+| `analysis/04_famous_rule_musicbrainz.py` | MusicBrainz work search per sonata, then recording-rels count per matched movement (distinct recordings linked to that movement alone, not the whole sonata) | Claude Code | `run_all.py` |
+| `analysis/outputs/famous_rule.csv`, `famous_rule.md` | Per-movement fame score and match status (93/102 matched, 9 flagged); ranked table; hit/miss test against Barenboim's actual step ratios (52.9% accuracy — a real but weak predictor) | script (above) | Decisions log, this README |
+| `data/raw/musicbrainz_cache/` | Cached MusicBrainz responses, one JSON per distinct query, plus a manifest | script (above) | script (above), reproducibility |
 | `prior_work/` | Lightning-talk chart and first model attempt (Nov 28), superseded; see its README | author + Claude (chat) | history only |
 
-**Phase 2 is a draft run:** it uses the *provisional* famous-movement list (decisions log), not yet Phase 4's outside-source one. Rerun `02_describe_bootstrap.py` with Phase 4's list before treating its baseline as final — the script is deterministic/seeded, so the rerun is cheap and nothing here is wasted. Not yet reviewed by Anirudh (see Status).
+**Phase 2's baseline is now final**, not a draft: Phase 4's outside-source list didn't require changing the FAMOUS set (same four movements), so no rerun was needed — it corroborated three of them and prompted reframing the fourth (Tempest III; see Decisions log). Reviewed by Anirudh 2026-12-05.
+
+**A first version of `04_famous_rule_musicbrainz.py` was broken**, caught before being treated as a finding: it tried to filter MusicBrainz's recording search by a `wid:` field that isn't actually indexed, which silently returned an unfiltered, irrelevant result (the "fame score" was dominated by pop/dance compilations with ~22,500 "recordings" per movement regardless of sonata) instead of erroring. Rebuilt using the movement-work's own recording-rels data instead — see `AI_LOG.md` 2026-12-05.
 
 ### Planned
 
 | File | What it will be | Read by |
 |---|---|---|
-| `analysis/04_famous_rule_musicbrainz.py` → `outputs/famous_rule.md` | Outside-source fame score per movement; query, date, matching logic, manual decisions | Phase 2 (replaces the provisional list), Phase 5 |
 | `analysis/05_model/` | Partial-pooling model, then state-space model; diagnostics | Fig. 6, site |
 | `site/` | Static website for GitHub Pages | readers |
 
@@ -191,6 +194,8 @@ The raw CSVs are unchanged (byte-identical to the files as delivered).
 | 2026-12-04 (overnight) | **Lesser-known cutoff set at 50,000** movement-1 plays | Decided in conversation; unblocked Phase 3 |
 | 2026-12-04 (overnight) | **Phase 2/3 run with the provisional famous list**, labelled draft; will rerun Phase 2 once Phase 4 exists rather than holding Phase 2/3 until then | Scripts are reproducible, so the rerun is cheap; avoids blocking progress on a manual-review step |
 | 2026-12-04 (overnight) | `scipy` added as a dependency | Needed for the Student-t tail-check fit the plan already specified; not previously installed |
+| 2026-12-05 | **Phase 4 run; famous list kept as-is, Tempest III reframed** as platform-driven fame (one recording's play count) rather than canonical fame (Moonlight/Pathétique, independently the most-recorded movements in the whole 32-sonata set) | MusicBrainz ranks Moonlight I/III and Pathétique II at #1/#3/#2 of 93 movements by distinct-recordings count; Tempest III only #21, despite being the single most extreme Spotify step ratio (Schiff 110.7×, 80% of that movement's sample plays) |
+| 2026-12-05 | Appassionata (No. 23) **not** added as a famous movement | All three of its movements score similarly high (#5/#7/#8 of 93) — famous as a whole sonata, not from one breakout movement; matches its modest, roughly uniform step ratios in the Spotify data (no famous-movement-sized spike) |
 
 ---
 
@@ -222,9 +227,9 @@ AI tools were used for code, data cleaning and documentation; the analytical wri
 
 - [x] Phase 0: repo setup
 - [x] Phase 1: clean & tidy, transcription spot-check
-- [x] Phase 2: step ratios, baseline, cluster bootstrap (**draft** — provisional famous list; not yet reviewed)
-- [x] Phase 3: concentration across recordings (not yet reviewed)
-- [ ] Phase 4: famous-movement rule (MusicBrainz)
+- [x] Phase 2: step ratios, baseline, cluster bootstrap (final; reviewed 2026-12-05)
+- [x] Phase 3: concentration across recordings (reviewed 2026-12-05)
+- [x] Phase 4: famous-movement rule (MusicBrainz) — corroborates Moonlight/Pathétique; Tempest III reframed, not removed
 - [ ] Phase 5: model (stretch, staged)
 - [ ] Phase 6: figures
 - [ ] Phase 7: website
