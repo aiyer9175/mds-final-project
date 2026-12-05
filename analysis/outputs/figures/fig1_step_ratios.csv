@@ -1,0 +1,71 @@
+sonata_no,work,pianist,step,movement_title_before,movement_title_after,plays_before,plays_after,ratio,cat
+1,op2no1,Barenboim,1→2,I. Allegro,II. Adagio,3059726.0,2111013.0,0.6899353079328018,ordinary
+1,op2no1,Barenboim,2→3,II. Adagio,III. Menuetto. Allegretto,2111013.0,1226025.0,0.5807756749958433,ordinary
+1,op2no1,Barenboim,3→4,III. Menuetto. Allegretto,IV. Prestissimo,1226025.0,1273393.0,1.0386354274994392,ordinary
+2,op2no2,Barenboim,1→2,I. Allegro vivace,II. Largo appassionato,1004119.0,1035417.0,1.0311696123666618,ordinary
+2,op2no2,Barenboim,2→3,II. Largo appassionato,III. Scherzo. Allegretto,1035417.0,809640.0,0.7819458247256902,ordinary
+2,op2no2,Barenboim,3→4,III. Scherzo. Allegretto,IV. Rondo. Grazioso,809640.0,733734.0,0.9062472209871054,ordinary
+3,op2no3,Barenboim,1→2,I. Allegro con brio,II. Adagio,804538.0,728796.0,0.9058565288401542,ordinary
+3,op2no3,Barenboim,2→3,II. Adagio,III. Scherzo. Allegro,728796.0,597488.0,0.8198288684350628,ordinary
+3,op2no3,Barenboim,3→4,III. Scherzo. Allegro,IV. Allegro assai,597488.0,565941.0,0.9472006132340733,ordinary
+4,op7,Barenboim,1→2,I. Allegro molto e con brio,"II. Largo, con gran espressione",494641.0,394846.0,0.798247617969396,ordinary
+4,op7,Barenboim,2→3,"II. Largo, con gran espressione",III. Allegro,394846.0,352885.0,0.8937281876984952,ordinary
+4,op7,Barenboim,3→4,III. Allegro,IV. Rondo. Poco allegretto e grazioso,352885.0,335660.0,0.9511880641002026,ordinary
+5,op10no1,Barenboim,1→2,I. Allegro molto e con brio,II. Adagio molto,763785.0,671248.0,0.8788441773535747,ordinary
+5,op10no1,Barenboim,2→3,II. Adagio molto,III. Finale. Prestissimo,671248.0,541695.0,0.8069968178676138,ordinary
+6,op10no2,Barenboim,1→2,I. Allegro,II. Allegretto,526151.0,475060.0,0.9028966969558169,ordinary
+6,op10no2,Barenboim,2→3,II. Allegretto,III. Presto,475060.0,492088.0,1.0358438934029386,ordinary
+7,op10no3,Barenboim,1→2,I. Presto,II. Largo e mesto,488426.0,445539.0,0.9121934540749264,ordinary
+7,op10no3,Barenboim,2→3,II. Largo e mesto,III. Menuetto. Allegro,445539.0,397460.0,0.8920880102527501,ordinary
+7,op10no3,Barenboim,3→4,III. Menuetto. Allegro,IV. Rondo. Allegro,397460.0,359575.0,0.9046822321743069,ordinary
+8,op13,Barenboim,1→2,I. Grave - Allegro di molto e con brio,II. Adagio cantabile,2294323.0,5779479.0,2.5190345910318643,canonical
+8,op13,Barenboim,2→3,II. Adagio cantabile,III. Rondo. Allegro,5779479.0,2496683.0,0.43199101510707105,canonical
+9,op14no1,Barenboim,1→2,I. Allegro,II. Allegretto,430009.0,459385.0,1.068314849224086,ordinary
+9,op14no1,Barenboim,2→3,II. Allegretto,III. Rondo. Allegro comodo,459385.0,332595.0,0.724000565974074,ordinary
+10,op14no2,Barenboim,1→2,I. Allegro,II. Andante,376448.0,292817.0,0.7778418267596056,ordinary
+10,op14no2,Barenboim,2→3,II. Andante,III. Scherzo. Allegro assai,292817.0,276622.0,0.9446924188144814,ordinary
+11,op22,Barenboim,1→2,I. Allegro con brio,II. Adagio con molto espressione,280442.0,251195.0,0.8957110561185557,ordinary
+11,op22,Barenboim,2→3,II. Adagio con molto espressione,III. Minuetto,251195.0,217395.0,0.8654431815919903,ordinary
+11,op22,Barenboim,3→4,III. Minuetto,IV. Rondo. Allegretto,217395.0,213964.0,0.9842176682996389,ordinary
+12,op26,Barenboim,1→2,I. Andante con variazioni,II. Scherzo. Allegro molto,268240.0,263804.0,0.9834625708320907,ordinary
+12,op26,Barenboim,2→3,II. Scherzo. Allegro molto,III. Marcia funebre sulla morte d'un eroe,263804.0,226222.0,0.8575381722794195,ordinary
+12,op26,Barenboim,3→4,III. Marcia funebre sulla morte d'un eroe,IV. Allegro,226222.0,215179.0,0.9511851190423566,ordinary
+13,op27no1,Barenboim,1→2,I. Andante - Allegro - Tempo I,II. Allegro molto e vivace,320867.0,386617.0,1.204913562317097,ordinary
+13,op27no1,Barenboim,2→3,II. Allegro molto e vivace,III. Adagio con espressione,386617.0,308001.0,0.7966566395166276,ordinary
+13,op27no1,Barenboim,3→4,III. Adagio con espressione,IV. Allegro vivace,308001.0,271626.0,0.8818997340917725,ordinary
+14,op27no2,Barenboim,1→2,I. Adagio sostenuto,II. Allegretto,48694956.0,8203273.0,0.1684624789475115,canonical
+14,op27no2,Barenboim,2→3,II. Allegretto,III. Presto agitato,8203273.0,20124695.0,2.453251891043977,canonical
+15,op28,Barenboim,1→2,I. Allegro,II. Andante,335799.0,274613.0,0.8177898087844216,ordinary
+15,op28,Barenboim,2→3,II. Andante,III. Scherzo. Allegro vivace,274613.0,252190.0,0.918346910015185,ordinary
+15,op28,Barenboim,3→4,III. Scherzo. Allegro vivace,IV. Rondo. Allegro ma non troppo,252190.0,225240.0,0.8931361275228994,ordinary
+16,op31no1,Barenboim,1→2,I. Allegro vivace,II. Adagio grazioso,227108.0,197279.0,0.8686572027405464,ordinary
+16,op31no1,Barenboim,2→3,II. Adagio grazioso,III. Rondo. Allegretto,197279.0,165665.0,0.8397497959742294,ordinary
+17,op31no2,Barenboim,1→2,I. Largo - Allegro,II. Adagio,446815.0,312649.0,0.6997280753779529,ordinary
+17,op31no2,Barenboim,2→3,II. Adagio,III. Allegretto,312649.0,1745482.0,5.582880482585903,platform-driven
+18,op31no3,Barenboim,1→2,I. Allegro,II. Scherzo. Allegretto vivace,252089.0,195639.0,0.776071149474987,ordinary
+18,op31no3,Barenboim,2→3,II. Scherzo. Allegretto vivace,III. Menuetto. Moderato e grazioso,195639.0,181925.0,0.9299015022567075,ordinary
+18,op31no3,Barenboim,3→4,III. Menuetto. Moderato e grazioso,IV. Presto con fuoco,181925.0,184940.0,1.016572763501443,ordinary
+19,op49no1,Barenboim,1→2,I. Andante,II. Rondo. Allegro,244292.0,186760.0,0.7644949486679875,ordinary
+20,op49no2,Barenboim,1→2,I. Allegro ma non troppo,II. Tempo di Menuetto,269614.0,221427.0,0.8212741178128732,ordinary
+21,op53,Barenboim,1→2,I. Allegro con brio,II. Introduzione. Adagio molto,635512.0,246391.0,0.38770471682674756,ordinary
+21,op53,Barenboim,2→3,II. Introduzione. Adagio molto,III. Rondo. Allegretto moderato - Prestissimo,246391.0,313235.0,1.2712923767507742,ordinary
+22,op54,Barenboim,1→2,I. In Tempo d'un Menuetto,II. Allegretto - Piu allegro,170639.0,149387.0,0.8754563728104361,ordinary
+23,op57,Barenboim,1→2,I. Allegro assai,II. Andante con moto,784661.0,1080729.0,1.3773196322998085,ordinary
+23,op57,Barenboim,2→3,II. Andante con moto,III. Allegro ma non troppo,1080729.0,724906.0,0.6707564986226889,ordinary
+24,op78,Barenboim,1→2,I. Adagio cantabile - Allegro ma non troppo,II. Allegro vivace,209007.0,167223.0,0.8000832508002125,ordinary
+25,op79,Barenboim,1→2,I. Presto alla tedesca,II. Andante,203028.0,208064.0,1.0248044604685067,ordinary
+25,op79,Barenboim,2→3,II. Andante,III. Vivace,208064.0,176642.0,0.848979160258382,ordinary
+26,op81a,Barenboim,1→2,I. Das Lebewohl. Adagio - Allegro,II. Abwesenheit. Andante espressivo,195941.0,156331.0,0.7978473111804063,ordinary
+26,op81a,Barenboim,2→3,II. Abwesenheit. Andante espressivo,III. Das Wiedersehen. Vivacissimamente,156331.0,167745.0,1.0730117507084327,ordinary
+27,op90,Barenboim,1→2,I. Mit Lebhaftigkeit und durchaus mit Empfindung und Ausdruck,II. Nicht zu geschwind und sehr singbar vorgetragen,304542.0,258999.0,0.8504541245542486,ordinary
+28,op101,Barenboim,1→2,I. Etwas lebhaft... Allegretto ma non troppo,"II. Lebhaft, marschmassig. Vivace alla marcia",166414.0,139985.0,0.8411852368190176,ordinary
+28,op101,Barenboim,2→3,"II. Lebhaft, marschmassig. Vivace alla marcia",III. Langsam und sehnsuchtsvoll. Adagio ma non troppo,139985.0,142379.0,1.0171018323391792,ordinary
+28,op101,Barenboim,3→4,III. Langsam und sehnsuchtsvoll. Adagio ma non troppo,IV. Geschwind... Allegro,142379.0,128697.0,0.9039043679194263,ordinary
+29,op106,Barenboim,1→2,I. Allegro,II. Scherzo. Assai vivace - Presto,224830.0,151033.0,0.6717653338077658,ordinary
+29,op106,Barenboim,2→3,II. Scherzo. Assai vivace - Presto,III. Adagio sostenuto,151033.0,184706.0,1.2229512755490521,ordinary
+29,op106,Barenboim,3→4,III. Adagio sostenuto,IV. Largo - Allegro - Allegro risoluto,184706.0,142651.0,0.7723138392905482,ordinary
+30,op109,Barenboim,1→2,I. Vivace ma non troppo - Adagio espressivo,II. Prestissimo,212281.0,218255.0,1.0281419439328061,ordinary
+30,op109,Barenboim,2→3,II. Prestissimo,III. Andante molto cantabile ed espressivo,218255.0,185237.0,0.848718242422854,ordinary
+31,op110,Barenboim,1→2,I. Moderato cantabile molto espressivo,II. Allegro molto,214554.0,179709.0,0.8375933331469001,ordinary
+31,op110,Barenboim,2→3,II. Allegro molto,III. Adagio ma non troppo - Fuga,179709.0,198193.0,1.1028551714160115,ordinary
+32,op111,Barenboim,1→2,I. Maestoso - Allegro con brio ed appassionato,II. Arietta. Adagio molto semplice e cantabile,261886.0,248280.0,0.9480460963930871,ordinary

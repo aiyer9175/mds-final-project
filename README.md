@@ -137,6 +137,8 @@ Who writes each file, and what reads it. "Code" means it is generated; do not ed
 | `analysis/04_famous_rule_musicbrainz.py` | MusicBrainz work search per sonata, then recording-rels count per matched movement (distinct recordings linked to that movement alone, not the whole sonata) | Claude Code | `run_all.py` |
 | `analysis/outputs/famous_rule.csv`, `famous_rule.md` | Per-movement fame score and match status (93/102 matched, 9 flagged); ranked table; hit/miss test against Barenboim's actual step ratios (52.9% accuracy — a real but weak predictor) | script (above) | Decisions log, this README |
 | `data/raw/musicbrainz_cache/` | Cached MusicBrainz responses, one JSON per distinct query, plus a manifest | script (above) | script (above), reproducibility |
+| `analysis/06_figures.py` | Fig. 1 (step ratios vs. baseline), Fig. 3 (direct-share bound), Fig. 4 (concentration); each as PNG+SVG+JSON+CSV | Claude Code | `run_all.py` |
+| `analysis/outputs/figures/` | The figures themselves, colorblind-safe (dataviz skill default palette, validated), with a CSV table view alongside every image | script (above) | site, commentary |
 | `prior_work/` | Lightning-talk chart and first model attempt (Nov 28), superseded; see its README | author + Claude (chat) | history only |
 
 **Phase 2's baseline is now final**, not a draft: Phase 4's outside-source list didn't require changing the FAMOUS set (same four movements), so no rerun was needed — it corroborated three of them and prompted reframing the fourth (Tempest III; see Decisions log). Reviewed by Anirudh 2026-12-05.
@@ -196,6 +198,7 @@ The raw CSVs are unchanged (byte-identical to the files as delivered).
 | 2026-12-04 (overnight) | `scipy` added as a dependency | Needed for the Student-t tail-check fit the plan already specified; not previously installed |
 | 2026-12-05 | **Phase 4 run; famous list kept as-is, Tempest III reframed** as platform-driven fame (one recording's play count) rather than canonical fame (Moonlight/Pathétique, independently the most-recorded movements in the whole 32-sonata set) | MusicBrainz ranks Moonlight I/III and Pathétique II at #1/#3/#2 of 93 movements by distinct-recordings count; Tempest III only #21, despite being the single most extreme Spotify step ratio (Schiff 110.7×, 80% of that movement's sample plays) |
 | 2026-12-05 | Appassionata (No. 23) **not** added as a famous movement | All three of its movements score similarly high (#5/#7/#8 of 93) — famous as a whole sonata, not from one breakout movement; matches its modest, roughly uniform step ratios in the Spotify data (no famous-movement-sized spike) |
+| 2026-12-05 | Figures use the dataviz skill's validated default palette (blue/orange/aqua), checked with its validator script before use, not eyeballed | Consistent color-by-entity across Fig. 1/3/4 (blue = Pathétique/canonical, orange = Tempest/platform-driven); every figure ships a CSV table view, satisfying the one color-contrast WARN the validator flagged |
 
 ---
 
@@ -230,7 +233,7 @@ AI tools were used for code, data cleaning and documentation; the analytical wri
 - [x] Phase 2: step ratios, baseline, cluster bootstrap (final; reviewed 2026-12-05)
 - [x] Phase 3: concentration across recordings (reviewed 2026-12-05)
 - [x] Phase 4: famous-movement rule (MusicBrainz) — corroborates Moonlight/Pathétique; Tempest III reframed, not removed
-- [ ] Phase 5: model (stretch, staged)
-- [ ] Phase 6: figures
+- [ ] Phase 5: model (stretch, staged) — go/no-go not yet decided
+- [x] Phase 6: figures (Fig. 1, 3, 4; colorblind-safe, validated palette, CSV table view each)
 - [ ] Phase 7: website
 - [ ] Phase 8: polish, logged-out link test

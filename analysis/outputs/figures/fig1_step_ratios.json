@@ -1,0 +1,499 @@
+{
+  "baseline_median": 0.8920880102527501,
+  "baseline_ci95": [
+    0.8579486530731195,
+    0.9039043679194263
+  ],
+  "points": [
+    {
+      "sonata_no": 1,
+      "work": "op2no1",
+      "step": "1\u21922",
+      "ratio": 0.6899353079328018,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 1,
+      "work": "op2no1",
+      "step": "2\u21923",
+      "ratio": 0.5807756749958433,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 1,
+      "work": "op2no1",
+      "step": "3\u21924",
+      "ratio": 1.0386354274994392,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 2,
+      "work": "op2no2",
+      "step": "1\u21922",
+      "ratio": 1.0311696123666618,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 2,
+      "work": "op2no2",
+      "step": "2\u21923",
+      "ratio": 0.7819458247256902,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 2,
+      "work": "op2no2",
+      "step": "3\u21924",
+      "ratio": 0.9062472209871054,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 3,
+      "work": "op2no3",
+      "step": "1\u21922",
+      "ratio": 0.9058565288401542,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 3,
+      "work": "op2no3",
+      "step": "2\u21923",
+      "ratio": 0.8198288684350628,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 3,
+      "work": "op2no3",
+      "step": "3\u21924",
+      "ratio": 0.9472006132340733,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 4,
+      "work": "op7",
+      "step": "1\u21922",
+      "ratio": 0.798247617969396,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 4,
+      "work": "op7",
+      "step": "2\u21923",
+      "ratio": 0.8937281876984952,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 4,
+      "work": "op7",
+      "step": "3\u21924",
+      "ratio": 0.9511880641002026,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 5,
+      "work": "op10no1",
+      "step": "1\u21922",
+      "ratio": 0.8788441773535747,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 5,
+      "work": "op10no1",
+      "step": "2\u21923",
+      "ratio": 0.8069968178676138,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 6,
+      "work": "op10no2",
+      "step": "1\u21922",
+      "ratio": 0.9028966969558169,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 6,
+      "work": "op10no2",
+      "step": "2\u21923",
+      "ratio": 1.0358438934029386,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 7,
+      "work": "op10no3",
+      "step": "1\u21922",
+      "ratio": 0.9121934540749264,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 7,
+      "work": "op10no3",
+      "step": "2\u21923",
+      "ratio": 0.8920880102527501,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 7,
+      "work": "op10no3",
+      "step": "3\u21924",
+      "ratio": 0.9046822321743069,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 8,
+      "work": "op13",
+      "step": "1\u21922",
+      "ratio": 2.5190345910318643,
+      "cat": "canonical"
+    },
+    {
+      "sonata_no": 8,
+      "work": "op13",
+      "step": "2\u21923",
+      "ratio": 0.43199101510707105,
+      "cat": "canonical"
+    },
+    {
+      "sonata_no": 9,
+      "work": "op14no1",
+      "step": "1\u21922",
+      "ratio": 1.068314849224086,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 9,
+      "work": "op14no1",
+      "step": "2\u21923",
+      "ratio": 0.724000565974074,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 10,
+      "work": "op14no2",
+      "step": "1\u21922",
+      "ratio": 0.7778418267596056,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 10,
+      "work": "op14no2",
+      "step": "2\u21923",
+      "ratio": 0.9446924188144814,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 11,
+      "work": "op22",
+      "step": "1\u21922",
+      "ratio": 0.8957110561185557,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 11,
+      "work": "op22",
+      "step": "2\u21923",
+      "ratio": 0.8654431815919903,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 11,
+      "work": "op22",
+      "step": "3\u21924",
+      "ratio": 0.9842176682996389,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 12,
+      "work": "op26",
+      "step": "1\u21922",
+      "ratio": 0.9834625708320907,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 12,
+      "work": "op26",
+      "step": "2\u21923",
+      "ratio": 0.8575381722794195,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 12,
+      "work": "op26",
+      "step": "3\u21924",
+      "ratio": 0.9511851190423566,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 13,
+      "work": "op27no1",
+      "step": "1\u21922",
+      "ratio": 1.204913562317097,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 13,
+      "work": "op27no1",
+      "step": "2\u21923",
+      "ratio": 0.7966566395166276,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 13,
+      "work": "op27no1",
+      "step": "3\u21924",
+      "ratio": 0.8818997340917725,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 14,
+      "work": "op27no2",
+      "step": "1\u21922",
+      "ratio": 0.1684624789475115,
+      "cat": "canonical"
+    },
+    {
+      "sonata_no": 14,
+      "work": "op27no2",
+      "step": "2\u21923",
+      "ratio": 2.453251891043977,
+      "cat": "canonical"
+    },
+    {
+      "sonata_no": 15,
+      "work": "op28",
+      "step": "1\u21922",
+      "ratio": 0.8177898087844216,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 15,
+      "work": "op28",
+      "step": "2\u21923",
+      "ratio": 0.918346910015185,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 15,
+      "work": "op28",
+      "step": "3\u21924",
+      "ratio": 0.8931361275228994,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 16,
+      "work": "op31no1",
+      "step": "1\u21922",
+      "ratio": 0.8686572027405464,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 16,
+      "work": "op31no1",
+      "step": "2\u21923",
+      "ratio": 0.8397497959742294,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 17,
+      "work": "op31no2",
+      "step": "1\u21922",
+      "ratio": 0.6997280753779529,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 17,
+      "work": "op31no2",
+      "step": "2\u21923",
+      "ratio": 5.582880482585903,
+      "cat": "platform-driven"
+    },
+    {
+      "sonata_no": 18,
+      "work": "op31no3",
+      "step": "1\u21922",
+      "ratio": 0.776071149474987,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 18,
+      "work": "op31no3",
+      "step": "2\u21923",
+      "ratio": 0.9299015022567075,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 18,
+      "work": "op31no3",
+      "step": "3\u21924",
+      "ratio": 1.016572763501443,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 19,
+      "work": "op49no1",
+      "step": "1\u21922",
+      "ratio": 0.7644949486679875,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 20,
+      "work": "op49no2",
+      "step": "1\u21922",
+      "ratio": 0.8212741178128732,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 21,
+      "work": "op53",
+      "step": "1\u21922",
+      "ratio": 0.38770471682674756,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 21,
+      "work": "op53",
+      "step": "2\u21923",
+      "ratio": 1.2712923767507742,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 22,
+      "work": "op54",
+      "step": "1\u21922",
+      "ratio": 0.8754563728104361,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 23,
+      "work": "op57",
+      "step": "1\u21922",
+      "ratio": 1.3773196322998085,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 23,
+      "work": "op57",
+      "step": "2\u21923",
+      "ratio": 0.6707564986226889,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 24,
+      "work": "op78",
+      "step": "1\u21922",
+      "ratio": 0.8000832508002125,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 25,
+      "work": "op79",
+      "step": "1\u21922",
+      "ratio": 1.0248044604685067,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 25,
+      "work": "op79",
+      "step": "2\u21923",
+      "ratio": 0.848979160258382,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 26,
+      "work": "op81a",
+      "step": "1\u21922",
+      "ratio": 0.7978473111804063,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 26,
+      "work": "op81a",
+      "step": "2\u21923",
+      "ratio": 1.0730117507084327,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 27,
+      "work": "op90",
+      "step": "1\u21922",
+      "ratio": 0.8504541245542486,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 28,
+      "work": "op101",
+      "step": "1\u21922",
+      "ratio": 0.8411852368190176,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 28,
+      "work": "op101",
+      "step": "2\u21923",
+      "ratio": 1.0171018323391792,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 28,
+      "work": "op101",
+      "step": "3\u21924",
+      "ratio": 0.9039043679194263,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 29,
+      "work": "op106",
+      "step": "1\u21922",
+      "ratio": 0.6717653338077658,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 29,
+      "work": "op106",
+      "step": "2\u21923",
+      "ratio": 1.2229512755490521,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 29,
+      "work": "op106",
+      "step": "3\u21924",
+      "ratio": 0.7723138392905482,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 30,
+      "work": "op109",
+      "step": "1\u21922",
+      "ratio": 1.0281419439328061,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 30,
+      "work": "op109",
+      "step": "2\u21923",
+      "ratio": 0.848718242422854,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 31,
+      "work": "op110",
+      "step": "1\u21922",
+      "ratio": 0.8375933331469001,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 31,
+      "work": "op110",
+      "step": "2\u21923",
+      "ratio": 1.1028551714160115,
+      "cat": "ordinary"
+    },
+    {
+      "sonata_no": 32,
+      "work": "op111",
+      "step": "1\u21922",
+      "ratio": 0.9480460963930871,
+      "cat": "ordinary"
+    }
+  ]
+}

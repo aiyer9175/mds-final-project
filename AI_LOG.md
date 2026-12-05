@@ -85,3 +85,14 @@ Source for the AI-use statement (first page of the submission): **which tools, f
 - MusicBrainz's public API (`musicbrainz.org`) returned HTTP 503 "server busy" intermittently all day (confirmed not caused by our request rate — well under 1/sec, and a simple repeated query failed too); the script's retry-with-backoff handled it, costing time but no data loss, thanks to per-request disk caching.
 - Uncertainty or ToS notes: public API only, generic non-personal User-Agent, ≤1 request/second (enforced in code), every response cached under `data/raw/musicbrainz_cache/`. 9/102 movements (Sonatas 1, 2, one in 4 — none load-bearing for any claim) didn't match confidently and are flagged, not guessed, in `famous_rule.md`.
 - Files touched: `analysis/04_famous_rule_musicbrainz.py` (new, rewritten once), `analysis/outputs/famous_rule.csv`, `famous_rule.md` (new), `data/raw/musicbrainz_cache/*` (new), `README.md`, `AI_LOG.md`.
+
+### 2026-12-05 (later) — Claude Code (Sonnet 5) — Phase 6 (figures)
+
+- Used for: `analysis/06_figures.py` — Fig. 1 (Barenboim's 70 step ratios vs. the Option B baseline band, famous-touching steps colored and labelled), Fig. 3 (direct-share bound, Pathétique and Tempest recordings), Fig. 4 (concentration/HHI, famous movement vs. movement 1 per work). Each as PNG+SVG+JSON+CSV. Loaded the dataviz skill first; picked two categorical color pairs (blue/orange, blue/aqua) and ran `validate_palette.js` on both before using them, rather than eyeballing.
+- What Anirudh checked (and how): approved proceeding with Phase 6 in conversation; has not yet reviewed the rendered figures.
+- What the model got wrong / had to be corrected — caught by actually looking at the rendered PNGs (the skill's own step 7), not assumed correct because the script ran without errors:
+  - First version of Fig. 4 had per-bar rotated text labels sitting at the x-axis that collided with the main group tick labels ("Pathetique" overlapping "movement 1"). Fixed by moving labels above each bar instead of below.
+  - Second version still had two adjacent Moonlight bars' labels overlapping each other (both said "famous", similar length strings, bars too close together). Fixed by using a short roman-numeral tag ("mvt I" / "mvt III") instead of verbose text, plus staggering label height within each group — a one-line fix would not have been enough on its own.
+  - Fig. 3's row labels had a double-parenthesis typo ("Levit (Pathetique (I -> II))") from wrapping an already-parenthesized string; fixed before it was treated as reviewed.
+- Uncertainty or ToS notes: none; purely local computation on already-collected data, no new network or data-collection ethics questions.
+- Files touched: `analysis/06_figures.py` (new), `analysis/outputs/figures/*` (new: fig1/fig3/fig4 each as .png/.svg/.json/.csv), `README.md`, `AI_LOG.md`.
