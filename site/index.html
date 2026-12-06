@@ -141,6 +141,29 @@
     <li><strong>Clean &amp; describe.</strong> Movement-to-movement step ratios, an ordinary-step baseline (cluster bootstrap over sonatas), and a model-free lower bound on direct entry for any step that rises.</li>
     <li><strong>Model (stretch).</strong> A Bayesian model separating carry-over from direct entry, validated with a recovery check, posterior predictive check, and prior sensitivity before any estimate was reported; see the repo for what it could and couldn't resolve.</li>
   </ol>
+
+  <details class="model-explainer">
+    <summary>What does "Bayesian model" mean here? (click to expand)</summary>
+    <p>A sonata's movements aren't listened to independently: some listeners who start at the first movement simply
+      <strong>carry over</strong> to the next one, while others arrive at one specific movement on its own —
+      <strong>direct entry</strong> — by searching for it, from a playlist, or through a recommendation. A play count only
+      shows the combined result of both, so separating them takes a model. A Bayesian model doesn't produce one single
+      number for an unknown quantity; it works out a whole range of plausible values together with how likely each one is,
+      given the data actually observed — which is why results are reported as a range (a "credible interval"), not a single estimate.</p>
+    <p>Before trusting any estimate, the model was checked four ways: a <strong>recovery check</strong> (fed fake data built
+      from known true values, to confirm it could find its way back to them); a <strong>posterior predictive check</strong>
+      (used the fitted model to simulate new data and compared it against what was actually observed); <strong>prior
+      sensitivity</strong> (refit with looser and shifted starting assumptions, to see whether conclusions depended on
+      exactly where those were set); and a hard, <strong>model-free check</strong> — every estimate had to clear a simple
+      mathematical floor that holds regardless of the model, whenever a movement's plays rose above the one before it.</p>
+    <figure class="model-figure">
+      <img src="assets/fig6_floor_check.svg" alt="Model estimate vs. the algebraic floor, every famous rising step" loading="lazy">
+      <figcaption>Each famous rising step's estimated share of direct (non-carry-over) listeners, plotted against that
+        model-free floor. Green clears it; orange is a documented case the model didn't fully resolve — see
+        <a href="https://github.com/aiyer9175/mds-final-project/blob/main/AI_LOG.md">AI_LOG.md</a> for why, case by case.</figcaption>
+    </figure>
+  </details>
+
   <div class="downloads">
     <h3>Downloads</h3>
     <ul>

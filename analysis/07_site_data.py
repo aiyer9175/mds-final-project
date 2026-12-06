@@ -17,6 +17,7 @@ analysis), same category as a figure's axis label -- same list already
 implied by the README's own "Funeral March" reference for Op. 26.
 """
 import json
+import shutil
 from pathlib import Path
 
 import pandas as pd
@@ -24,6 +25,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "analysis" / "outputs"
 SITE_DATA = ROOT / "site" / "data"
+SITE_ASSETS = ROOT / "site" / "assets"
 
 NICKNAMES = {
     "op13": "Pathétique", "op27no2": "Moonlight", "op31no2": "Tempest",
@@ -147,6 +149,17 @@ def export_baseline() -> None:
     print("  baseline.json written")
 
 
+def export_fig6() -> None:
+    """Copy the already-built, already-reviewed Fig. 6 (model estimate vs.
+    algebraic floor) into site/assets/ -- site/ can't reach outside itself
+    via relative path once served by Pages, same reason data/ is exported
+    rather than read in place. Not re-rendered here; this is the real figure."""
+    SITE_ASSETS.mkdir(parents=True, exist_ok=True)
+    src = OUT / "figures" / "fig6_floor_check.svg"
+    shutil.copy(src, SITE_ASSETS / "fig6_floor_check.svg")
+    print(f"  copied {src.name} to site/assets/")
+
+
 def export_meta() -> None:
     (SITE_DATA / "meta.json").write_text(json.dumps(dict(
         data_collected="2026-12-04 to 2026-12-05",
@@ -166,6 +179,7 @@ def main() -> None:
     export_recordings()
     export_floor_check()
     export_baseline()
+    export_fig6()
     export_meta()
 
 

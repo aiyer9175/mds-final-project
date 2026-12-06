@@ -204,6 +204,36 @@ figcaption {
 .method-steps { padding-left: 1.2rem; }
 .method-steps li { margin-bottom: 0.6rem; }
 
+.model-explainer {
+  margin: 1.25rem 0 1.75rem;
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  background: var(--surface-raised);
+}
+.model-explainer summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.model-explainer p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0.9rem 0 0;
+}
+.model-figure {
+  margin: 1rem 0 0;
+}
+.model-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--surface);
+}
+.model-figure figcaption {
+  margin-top: 0.5rem;
+}
+
 .downloads ul { padding-left: 1.2rem; font-size: 0.9rem; }
 
 .repo-link, .ai-note {
