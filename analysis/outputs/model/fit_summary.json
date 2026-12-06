@@ -20,7 +20,7 @@
   },
   "posterior_predictive_check": {
     "coverage_89pct": 0.8888888888888888,
-    "bayes_p_value_max": 0.19025,
+    "bayes_p_value_max": 0.1931875,
     "observed_mean": 2.414145131305834,
     "observed_max": 110.72668518393063
   },

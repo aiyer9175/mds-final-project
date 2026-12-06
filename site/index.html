@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Spotify Counts a Beethoven Sonata</title>
+<meta name="description" content="A data story about movement-level Spotify play counts across Beethoven's 32 piano sonatas.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="toc" aria-label="Section navigation">
+  <a href="#practice-room">1</a>
+  <a href="#expect">2</a>
+  <a href="#breaks">3</a>
+  <a href="#heard">4</a>
+  <a href="#counts">5</a>
+  <a href="#cant-tell">6</a>
+  <a href="#method">7</a>
+</nav>
+
+<header id="top" class="section header-section">
+  <p class="eyebrow">A data story</p>
+  <h1>How Spotify Counts a Beethoven Sonata</h1>
+  <p class="claim author-text" data-placeholder="Anirudh: one or two sentences — the actual claim this project makes">
+    [Your claim goes here — the one or two sentences a reader should leave with.]
+  </p>
+  <p class="byline">By Anirudh Iyer · data collected 4–5 Dec 2026</p>
+</header>
+
+<section id="practice-room" class="section">
+  <h2><span class="section-num">1</span> The practice room</h2>
+  <div class="author-text" data-placeholder="Anirudh: a short personal framing — why this question, from the practice room">
+    [Your text goes here.]
+  </div>
+  <div class="audio-slot">
+    <button id="audio-play" class="audio-play-btn" aria-label="Play audio clip" disabled>▶</button>
+    <audio id="audio-clip" preload="none"></audio>
+    <span class="audio-caption author-text" data-placeholder="Anirudh: caption for the clip, ≤30s">[Caption for an optional ≤30s audio clip — add the file and set its src to enable.]</span>
+  </div>
+</section>
+
+<section id="expect" class="section">
+  <h2><span class="section-num">2</span> What you'd expect</h2>
+  <div class="author-text" data-placeholder="Anirudh: framing for the funnel — what carry-over means, why 70-95%">
+    [Your text goes here.]
+  </div>
+  <figure class="piece" id="piece-funnel">
+    <div class="piece-controls">
+      <label for="funnel-sonata">Sonata</label>
+      <select id="funnel-sonata"></select>
+      <label for="funnel-rate">Assumed carry-over rate: <output id="funnel-rate-value">89%</output></label>
+      <input type="range" id="funnel-rate" min="70" max="95" value="89" step="1">
+    </div>
+    <div class="chart-wrap"><svg id="funnel-chart" role="img" aria-label="Funnel chart: expected vs. actual plays by movement"></svg></div>
+    <figcaption>
+      Gray bars: plays expected if every listener simply carried over from the previous movement at the chosen rate, starting from movement I's actual plays.
+      Colored bars: actual plays. Where a colored bar rises above or sits far below its expected gray bar, carry-over alone doesn't explain the count.
+    </figcaption>
+    <button class="table-toggle" data-target="funnel-table">Table view</button>
+    <div class="table-view" id="funnel-table" hidden></div>
+  </figure>
+</section>
+
+<section id="breaks" class="section">
+  <h2><span class="section-num">3</span> Where it breaks</h2>
+  <div class="author-text" data-placeholder="Anirudh: framing for the step-ratio overview">
+    [Your text goes here.]
+  </div>
+  <figure class="piece" id="piece-steps">
+    <div class="piece-controls">
+      <label><input type="checkbox" id="steps-famous-only"> Highlight famous-movement steps only</label>
+    </div>
+    <div class="chart-wrap"><svg id="steps-chart" role="img" aria-label="Step ratio overview, all 32 Barenboim sonatas"></svg></div>
+    <div id="steps-tooltip" class="tooltip" hidden></div>
+    <figcaption>
+      Each dot is one movement-to-movement step in Daniel Barenboim's complete 1984 recording (log scale; 1× = no change).
+      Blue/orange dots touch a famous movement. Hover or tap a dot for plays and duration. Gray band: the ordinary-step baseline.
+    </figcaption>
+    <button class="table-toggle" data-target="steps-table">Table view</button>
+    <div class="table-view" id="steps-table" hidden></div>
+  </figure>
+</section>
+
+<section id="heard" class="section">
+  <h2><span class="section-num">4</span> Whose recording gets heard</h2>
+  <div class="author-text" data-placeholder="Anirudh: framing for concentration across recordings">
+    [Your text goes here.]
+  </div>
+  <figure class="piece" id="piece-concentration">
+    <div class="piece-controls">
+      <label for="conc-label-filter">Label type</label>
+      <select id="conc-label-filter">
+        <option value="all">All</option>
+        <option value="major">Major labels only</option>
+        <option value="independent">Independent labels only</option>
+      </select>
+    </div>
+    <div class="chart-wrap"><svg id="conc-chart" role="img" aria-label="Direct-entry share bound by recording"></svg></div>
+    <figcaption>
+      Concentration of plays across recordings (HHI), famous movement vs. that work's own ordinary-movement baseline, recomputed live for the selected label-type filter.
+    </figcaption>
+    <button class="table-toggle" data-target="conc-table">Table view</button>
+    <div class="table-view" id="conc-table" hidden></div>
+  </figure>
+</section>
+
+<section id="counts" class="section">
+  <h2><span class="section-num">5</span> What a stream counts</h2>
+  <div class="author-text" data-placeholder="Anirudh: framing for the track-split calculator">
+    [Your text goes here.]
+  </div>
+  <figure class="piece" id="piece-calculator">
+    <div class="piece-controls">
+      <label for="calc-work">Sonata</label>
+      <select id="calc-work"></select>
+    </div>
+    <div id="calc-output"></div>
+    <figcaption>
+      Spotify counts a play once a track has been streamed for ≥30 seconds. A sonata split into <var>n</var> movement-tracks
+      registers up to <var>n</var> separate streams for one complete, start-to-finish listen — not one.
+    </figcaption>
+  </figure>
+  <div class="note-block">
+    <p><strong>A labeling error, found and excluded:</strong> Jenő Jandó's 1988 recording of the Pathétique has track 1 labeled "I. Grave" but it actually plays the Adagio (track 1 and 2 show identical play counts, 7,180,117 — verified by listening). Excluded from every analysis on this page; kept here as a documented example of how metadata errors can look like data.</p>
+    <p><strong>A naming quirk:</strong> searching Spotify by sonata number ("Beethoven Piano Sonata No. 8") and by nickname ("Beethoven Pathétique") surface different, only partly overlapping sets of recordings — nicknamed sonatas appear to be catalogued less consistently by number.</p>
+  </div>
+</section>
+
+<section id="cant-tell" class="section">
+  <h2><span class="section-num">6</span> What this can't tell us</h2>
+  <div class="author-text" data-placeholder="Anirudh: short version; full version is in the written commentary">
+    [Your text goes here — short version only; the full critical evaluation is in the separate commentary.]
+  </div>
+</section>
+
+<section id="method" class="section">
+  <h2><span class="section-num">7</span> Data &amp; method</h2>
+  <ol class="method-steps">
+    <li><strong>Collect.</strong> Movement-level play counts read by hand from the Spotify desktop app's album page, for Daniel Barenboim's complete 1984 recording of all 32 sonatas plus 20+ other recordings of four works. Screenshots kept privately as evidence; transcribed numbers published.</li>
+    <li><strong>Clean &amp; describe.</strong> Movement-to-movement step ratios, an ordinary-step baseline (cluster bootstrap over sonatas), and a model-free lower bound on direct entry for any step that rises.</li>
+    <li><strong>Model (stretch).</strong> A Bayesian model separating carry-over from direct entry, validated with a recovery check, posterior predictive check, and prior sensitivity before any estimate was reported; see the repo for what it could and couldn't resolve.</li>
+  </ol>
+  <div class="downloads">
+    <h3>Downloads</h3>
+    <ul>
+      <li><a href="data/movements.json">Movement-level data (Barenboim, JSON)</a></li>
+      <li><a href="data/steps.json">Step ratios, all recordings (JSON)</a></li>
+      <li><a href="data/concentration.json">Concentration across recordings (JSON)</a></li>
+      <li><a href="data/floor_check.json">Model floor-check results (JSON)</a></li>
+    </ul>
+  </div>
+  <p class="repo-link">Full data, code, and processing decisions: <a href="https://github.com/aiyer9175/mds-final-project">github.com/aiyer9175/mds-final-project</a></p>
+  <p class="ai-note">AI tools were used in building this project (data cleaning, analysis code, this site's structure). The full log, including errors caught and corrected, is in the repo's <a href="https://github.com/aiyer9175/mds-final-project/blob/main/AI_LOG.md">AI_LOG.md</a>; the AI-use statement is in the written commentary.</p>
+</section>
+
+<footer class="site-footer">
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

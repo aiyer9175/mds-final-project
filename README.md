@@ -142,17 +142,14 @@ Who writes each file, and what reads it. "Code" means it is generated; do not ed
 | `analysis/model_sensitivity_check.py` | One-time (not part of `run_all.py`) prior-sensitivity check on rho and cv, confirming the model's conclusions aren't an artifact of exactly where those priors are anchored | Claude Code | AI_LOG.md, decisions log |
 | `analysis/06_figures.py` | Fig. 1 (step ratios vs. baseline), Fig. 3 (direct-share bound), Fig. 4 (concentration), Fig. 6 (model estimate vs. algebraic floor, every famous rising step); each as PNG+SVG+JSON+CSV | Claude Code | `run_all.py` |
 | `analysis/outputs/figures/` | The figures themselves, colorblind-safe (dataviz skill default palette, validated), with a CSV table view alongside every image | script (above) | site, commentary |
+| `analysis/07_site_data.py` | Exports/reshapes the minimal data the static site needs into `site/data/` (movements, steps, concentration, recordings, floor-check, baseline, model summary) — the one place that copies data across the `site/`-as-Pages-root boundary | Claude Code | `run_all.py` |
+| `site/index.html`, `style.css`, `app.js` | Static site (Phase 7): 8 sections per the spec, 4 interactive pieces (carry-over funnel slider, step-ratio overview with hover, concentration-by-label-type filter, track-split calculator), hand-rolled SVG charts (no external charting library — kept the page dependency-free and fast), every chart with a table view. Built the structure, charts, and factual/neutral UI text only — every `.author-text` block is a clearly marked placeholder for Anirudh's own analytical prose (~900 words total, per the spec's own rule that AI tools build the piece but don't write the argument) | Claude Code | GitHub Pages |
+| `site/data/` | JSON exported by `analysis/07_site_data.py` | `site/app.js` |
 | `prior_work/` | Lightning-talk chart and first model attempt (Nov 28), superseded; see its README | author + Claude (chat) | history only |
 
 **Phase 2's baseline is now final**, not a draft: Phase 4's outside-source list didn't require changing the FAMOUS set (same four movements), so no rerun was needed — it corroborated three of them and prompted reframing the fourth (Tempest III; see Decisions log). Reviewed by Anirudh 2026-12-05.
 
 **A first version of `04_famous_rule_musicbrainz.py` was broken**, caught before being treated as a finding: it tried to filter MusicBrainz's recording search by a `wid:` field that isn't actually indexed, which silently returned an unfiltered, irrelevant result (the "fame score" was dominated by pop/dance compilations with ~22,500 "recordings" per movement regardless of sonata) instead of erroring. Rebuilt using the movement-work's own recording-rels data instead — see `AI_LOG.md` 2026-12-05.
-
-### Planned
-
-| File | What it will be | Read by |
-|---|---|---|
-| `site/` | Static website for GitHub Pages | readers |
 
 ---
 
@@ -208,6 +205,8 @@ The raw CSVs are unchanged (byte-identical to the files as delivered).
 | 2026-12-05 | **Phase 5 finalized, consolidated into `analysis/05_model.py`, committed** | Final structure: pinned rho, two-level `s`, `tau_R` split by famous/ordinary movement, real one-sided censored-likelihood handling (previously-dropped Hewitt/Papadopoulos steps now contribute a survival/CDF term instead of being discarded), hard floor-check gate written as code with 8 named exceptions. Validated: recovery check on simulated data (spikes + censored values) recovers all 5 hyperparameters inside their 89% CI; posterior predictive check gives ~0.89 per-observation coverage (target ~0.89; fluctuates slightly run to run since the check itself draws random predictive samples) and a Bayesian p-value of 0.20 for the single most extreme observed ratio (plausible, not a wall the model structurally can't reach); prior sensitivity (`analysis/model_sensitivity_check.py`, one-time, not part of `run_all.py`) confirms rho's point estimate follows its prior by design, while `cv` drifts far from its anchor when loosened — reconfirming the original noise-absorbs-signal diagnosis that started this whole debugging effort |
 | 2026-12-05 | **Real censored-likelihood handling surfaced a genuine finding, not just a plumbing fix** | Papadopoulos's Tempest I→II step (previously silently dropped as censored) requires a direct-entry share of at least 87.7% on an *ordinary*-labeled step — consistent with the Phase 4 "platform-driven fame" reframing of Tempest: the algorithmic traffic Tempest III draws may bleed into the adjacent movement too, not just III itself. The 3 "both-censored" rows (Hewitt's Op. 2 No. 3, both sides <1000 plays) still carry no usable bound and remain excluded — nothing to constrain a likelihood term with |
 | 2026-12-05 | **`06_figures.py`'s Fig. 4 had the same "movement 1 (comparison)" bug as `03_concentration.py`, in its own labeling code** | The figure script independently hardcoded a Roman-numeral "I" tag for every work's comparison bar; fixed to read the actual movement number out of the label (now "II" for Moonlight) instead of assuming 1. Caught by re-generating and visually inspecting the figure after the underlying data fix, not assumed fixed automatically |
+| 2026-12-06 | **Phase 7 site built with hand-rolled SVG charts, no external charting library**, despite the spec explicitly allowing D3/Observable Plot from a CDN | The planned charts (funnel bars, a log-scale dot plot, HHI bars, a plain table) are simple enough not to need one; avoids a CDN dependency for "must work on a phone... load fast" and removes any risk of the library being unavailable at deploy time |
+| 2026-12-06 | **Every `.author-text` block on the site is a clearly marked, empty placeholder**, not AI-drafted analytical prose | The spec is explicit: "every analytical sentence on the page is Anirudh's... leave the prose for him to write." Only factual/neutral UI text (axis labels, method steps, the Jandó/naming-quirk notes, which are documented facts already in the repo) was written directly |
 
 ---
 
@@ -244,5 +243,5 @@ AI tools were used for code, data cleaning and documentation; the analytical wri
 - [x] Phase 4: famous-movement rule (MusicBrainz) — corroborates Moonlight/Pathétique; Tempest III reframed, not removed
 - [x] Phase 5: model (stretch) — final structure validated (recovery check, posterior predictive check, prior sensitivity); hard floor-check gate at 10/18 famous rising steps consistent, 8 documented exceptions, 0 unnamed failures
 - [x] Phase 6: figures (Fig. 1, 3, 4, 6; colorblind-safe, validated palette, CSV table view each)
-- [ ] Phase 7: website
+- [ ] Phase 7: website — structure, all 4 interactive pieces, and data export built and tested (phone-width + desktop, no console errors); **analytical text (~900 words) is still Anirudh's to write**, not yet done
 - [ ] Phase 8: polish, logged-out link test

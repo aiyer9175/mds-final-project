@@ -1,0 +1,562 @@
+[
+ {
+  "work":"op13",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op13_barenboim",
+  "pianist":"Barenboim",
+  "value":2294323.0,
+  "censored":false,
+  "share":0.3960487358,
+  "rank":1
+ },
+ {
+  "work":"op13",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op13_schiff",
+  "pianist":"Schiff",
+  "value":2238927.0,
+  "censored":false,
+  "share":0.3864862131,
+  "rank":2
+ },
+ {
+  "work":"op13",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op13_levit",
+  "pianist":"Levit",
+  "value":496619.0,
+  "censored":false,
+  "share":0.0857269561,
+  "rank":3
+ },
+ {
+  "work":"op13",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op13_brendel",
+  "pianist":"Brendel",
+  "value":457714.0,
+  "censored":false,
+  "share":0.0790111292,
+  "rank":4
+ },
+ {
+  "work":"op13",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op13_gould",
+  "pianist":"Gould",
+  "value":298254.0,
+  "censored":false,
+  "share":0.0514849564,
+  "rank":5
+ },
+ {
+  "work":"op13",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op13_greco",
+  "pianist":"Greco",
+  "value":4841.0,
+  "censored":false,
+  "share":0.0008356591,
+  "rank":6
+ },
+ {
+  "work":"op13",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op13_korevaar",
+  "pianist":"Korevaar",
+  "value":1355.0,
+  "censored":false,
+  "share":0.0002339017,
+  "rank":7
+ },
+ {
+  "work":"op13",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op13_hewitt",
+  "pianist":"Hewitt",
+  "value":999.0,
+  "censored":true,
+  "share":0.0001724486,
+  "rank":8
+ },
+ {
+  "work":"op13",
+  "focus_label":"Path\u00e9tique II (famous)",
+  "recording_id":"op13_schiff",
+  "pianist":"Schiff",
+  "value":13268463.0,
+  "censored":false,
+  "share":0.3691378631,
+  "rank":1
+ },
+ {
+  "work":"op13",
+  "focus_label":"Path\u00e9tique II (famous)",
+  "recording_id":"op13_levit",
+  "pianist":"Levit",
+  "value":11987513.0,
+  "censored":false,
+  "share":0.3335009437,
+  "rank":2
+ },
+ {
+  "work":"op13",
+  "focus_label":"Path\u00e9tique II (famous)",
+  "recording_id":"op13_barenboim",
+  "pianist":"Barenboim",
+  "value":5779479.0,
+  "censored":false,
+  "share":0.1607891229,
+  "rank":3
+ },
+ {
+  "work":"op13",
+  "focus_label":"Path\u00e9tique II (famous)",
+  "recording_id":"op13_gould",
+  "pianist":"Gould",
+  "value":4161623.0,
+  "censored":false,
+  "share":0.1157792445,
+  "rank":4
+ },
+ {
+  "work":"op13",
+  "focus_label":"Path\u00e9tique II (famous)",
+  "recording_id":"op13_brendel",
+  "pianist":"Brendel",
+  "value":727888.0,
+  "censored":false,
+  "share":0.0202503501,
+  "rank":5
+ },
+ {
+  "work":"op13",
+  "focus_label":"Path\u00e9tique II (famous)",
+  "recording_id":"op13_greco",
+  "pianist":"Greco",
+  "value":12427.0,
+  "censored":false,
+  "share":0.0003457278,
+  "rank":6
+ },
+ {
+  "work":"op13",
+  "focus_label":"Path\u00e9tique II (famous)",
+  "recording_id":"op13_korevaar",
+  "pianist":"Korevaar",
+  "value":6015.0,
+  "censored":false,
+  "share":0.0001673415,
+  "rank":7
+ },
+ {
+  "work":"op13",
+  "focus_label":"Path\u00e9tique II (famous)",
+  "recording_id":"op13_hewitt",
+  "pianist":"Hewitt",
+  "value":1057.0,
+  "censored":false,
+  "share":0.0000294065,
+  "rank":8
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op31no2_barenboim",
+  "pianist":"Barenboim",
+  "value":446815.0,
+  "censored":false,
+  "share":0.3338027432,
+  "rank":1
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op31no2_brendel",
+  "pianist":"Brendel",
+  "value":275547.0,
+  "censored":false,
+  "share":0.205853305,
+  "rank":2
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op31no2_schiff",
+  "pianist":"Schiff",
+  "value":273130.0,
+  "censored":false,
+  "share":0.2040476333,
+  "rank":3
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op31no2_levit",
+  "pianist":"Levit",
+  "value":183794.0,
+  "censored":false,
+  "share":0.1373072556,
+  "rank":4
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op31no2_gould",
+  "pianist":"Gould",
+  "value":116173.0,
+  "censored":false,
+  "share":0.086789535,
+  "rank":5
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op31no2_jumppanen",
+  "pianist":"Jumppanen",
+  "value":39857.0,
+  "censored":false,
+  "share":0.029776028,
+  "rank":6
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op31no2_greco",
+  "pianist":"Greco",
+  "value":2245.0,
+  "censored":false,
+  "share":0.0016771755,
+  "rank":7
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op31no2_papadopoulos",
+  "pianist":"Papadopoulos",
+  "value":999.0,
+  "censored":true,
+  "share":0.0007463244,
+  "rank":8
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"Tempest III (famous)",
+  "recording_id":"op31no2_schiff",
+  "pianist":"Schiff",
+  "value":24516549.0,
+  "censored":false,
+  "share":0.8025373505,
+  "rank":1
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"Tempest III (famous)",
+  "recording_id":"op31no2_brendel",
+  "pianist":"Brendel",
+  "value":2832599.0,
+  "censored":false,
+  "share":0.0927237556,
+  "rank":2
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"Tempest III (famous)",
+  "recording_id":"op31no2_barenboim",
+  "pianist":"Barenboim",
+  "value":1745482.0,
+  "censored":false,
+  "share":0.0571375074,
+  "rank":3
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"Tempest III (famous)",
+  "recording_id":"op31no2_levit",
+  "pianist":"Levit",
+  "value":790247.0,
+  "censored":false,
+  "share":0.0258683526,
+  "rank":4
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"Tempest III (famous)",
+  "recording_id":"op31no2_gould",
+  "pianist":"Gould",
+  "value":532271.0,
+  "censored":false,
+  "share":0.0174236332,
+  "rank":5
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"Tempest III (famous)",
+  "recording_id":"op31no2_jumppanen",
+  "pianist":"Jumppanen",
+  "value":127186.0,
+  "censored":false,
+  "share":0.0041633721,
+  "rank":6
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"Tempest III (famous)",
+  "recording_id":"op31no2_greco",
+  "pianist":"Greco",
+  "value":3226.0,
+  "censored":false,
+  "share":0.0001056015,
+  "rank":7
+ },
+ {
+  "work":"op31no2",
+  "focus_label":"Tempest III (famous)",
+  "recording_id":"op31no2_papadopoulos",
+  "pianist":"Papadopoulos",
+  "value":1235.0,
+  "censored":false,
+  "share":0.0000404271,
+  "rank":8
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"movement 2 (comparison)",
+  "recording_id":"op27no2_barenboim",
+  "pianist":"Barenboim",
+  "value":8203273.0,
+  "censored":false,
+  "share":0.7661910736,
+  "rank":1
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"movement 2 (comparison)",
+  "recording_id":"op27no2_lewis",
+  "pianist":"Lewis",
+  "value":1310649.0,
+  "censored":false,
+  "share":0.1224154754,
+  "rank":2
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"movement 2 (comparison)",
+  "recording_id":"op27no2_levit",
+  "pianist":"Levit",
+  "value":643180.0,
+  "censored":false,
+  "share":0.0600734335,
+  "rank":3
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"movement 2 (comparison)",
+  "recording_id":"op27no2_brendel",
+  "pianist":"Brendel",
+  "value":509305.0,
+  "censored":false,
+  "share":0.0475694207,
+  "rank":4
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"movement 2 (comparison)",
+  "recording_id":"op27no2_schiff",
+  "pianist":"Schiff",
+  "value":37371.0,
+  "censored":false,
+  "share":0.0034904759,
+  "rank":5
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"movement 2 (comparison)",
+  "recording_id":"op27no2_greco",
+  "pianist":"Greco",
+  "value":2785.0,
+  "censored":false,
+  "share":0.0002601208,
+  "rank":6
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"Moonlight I (famous)",
+  "recording_id":"op27no2_lewis",
+  "pianist":"Lewis",
+  "value":255088453.0,
+  "censored":false,
+  "share":0.7809743304,
+  "rank":1
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"Moonlight I (famous)",
+  "recording_id":"op27no2_barenboim",
+  "pianist":"Barenboim",
+  "value":48694956.0,
+  "censored":false,
+  "share":0.1490836226,
+  "rank":2
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"Moonlight I (famous)",
+  "recording_id":"op27no2_levit",
+  "pianist":"Levit",
+  "value":20728567.0,
+  "censored":false,
+  "share":0.0634622169,
+  "rank":3
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"Moonlight I (famous)",
+  "recording_id":"op27no2_brendel",
+  "pianist":"Brendel",
+  "value":1428664.0,
+  "censored":false,
+  "share":0.0043739726,
+  "rank":4
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"Moonlight I (famous)",
+  "recording_id":"op27no2_schiff",
+  "pianist":"Schiff",
+  "value":683627.0,
+  "censored":false,
+  "share":0.0020929804,
+  "rank":5
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"Moonlight I (famous)",
+  "recording_id":"op27no2_greco",
+  "pianist":"Greco",
+  "value":4206.0,
+  "censored":false,
+  "share":0.000012877,
+  "rank":6
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"Moonlight III (famous)",
+  "recording_id":"op27no2_barenboim",
+  "pianist":"Barenboim",
+  "value":20124695.0,
+  "censored":false,
+  "share":0.7765199272,
+  "rank":1
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"Moonlight III (famous)",
+  "recording_id":"op27no2_lewis",
+  "pianist":"Lewis",
+  "value":4554162.0,
+  "censored":false,
+  "share":0.1757242803,
+  "rank":2
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"Moonlight III (famous)",
+  "recording_id":"op27no2_levit",
+  "pianist":"Levit",
+  "value":892589.0,
+  "censored":false,
+  "share":0.0344409267,
+  "rank":3
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"Moonlight III (famous)",
+  "recording_id":"op27no2_brendel",
+  "pianist":"Brendel",
+  "value":287792.0,
+  "censored":false,
+  "share":0.0111045769,
+  "rank":4
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"Moonlight III (famous)",
+  "recording_id":"op27no2_schiff",
+  "pianist":"Schiff",
+  "value":54564.0,
+  "censored":false,
+  "share":0.0021053752,
+  "rank":5
+ },
+ {
+  "work":"op27no2",
+  "focus_label":"Moonlight III (famous)",
+  "recording_id":"op27no2_greco",
+  "pianist":"Greco",
+  "value":2719.0,
+  "censored":false,
+  "share":0.0001049138,
+  "rank":6
+ },
+ {
+  "work":"op2no3",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op2no3_barenboim",
+  "pianist":"Barenboim",
+  "value":804538.0,
+  "censored":false,
+  "share":0.3606611465,
+  "rank":1
+ },
+ {
+  "work":"op2no3",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op2no3_lewis",
+  "pianist":"Lewis",
+  "value":458405.0,
+  "censored":false,
+  "share":0.2054954183,
+  "rank":2
+ },
+ {
+  "work":"op2no3",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op2no3_levit",
+  "pianist":"Levit",
+  "value":437571.0,
+  "censored":false,
+  "share":0.1961558789,
+  "rank":3
+ },
+ {
+  "work":"op2no3",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op2no3_gould",
+  "pianist":"Gould",
+  "value":302789.0,
+  "censored":false,
+  "share":0.1357353262,
+  "rank":4
+ },
+ {
+  "work":"op2no3",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op2no3_brendel",
+  "pianist":"Brendel",
+  "value":226429.0,
+  "censored":false,
+  "share":0.1015043947,
+  "rank":5
+ },
+ {
+  "work":"op2no3",
+  "focus_label":"movement 1 (comparison)",
+  "recording_id":"op2no3_hewitt",
+  "pianist":"Hewitt",
+  "value":999.0,
+  "censored":true,
+  "share":0.0004478353,
+  "rank":6
+ }
+]
