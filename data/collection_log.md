@@ -20,6 +20,9 @@
 ## Op. 27 No. 2 "Moonlight" (2026-12-05)
 - Only Barenboim (32-sonata file) and Greco (found bundled with his Op. 13/Op. 31 No. 2 album) were collected on 2026-12-04 — too few for the Phase 3 concentration metrics (Gini/HHI are mathematically pinned at their extreme values with n=2).
 - Added: Levit 2019 (same Sony Classical box as his Op. 13/Op. 2 No. 3/Op. 31 No. 2 rows, disc 4 tracks 9-11), to get n=3.
+- Added: Schiff "The Piano Sonatas Volume IV (Live)" (ECM, same cycle as his Op. 13 Vol. II and Op. 31 No. 2 Vol. V entries), tracks 9-11, user-provided, to get n=4. Album year not confirmed (Vol II=2006, Vol V=2007; Vol IV between or at either).
+- Added: Brendel 2010 box (same Decca release as his Op. 13/Op. 2 No. 3/Op. 31 No. 2 rows), disc 4 tracks 9-11, user-provided, to get n=5.
+- Not found on Spotify: Korevaar. Substituted: Paul Lewis "Beethoven: Piano Sonatas, Vol. 3" (harmonia mundi, same release already used for his Op. 2 No. 3 rows), disc 3 tracks 9-11, user-provided, to get n=6.
 
 ## Op. 31 No. 2 "Tempest" (2026-12-04)
 - Search "beethoven sonata no. 17": mostly symphonies, cello sonatas, mood playlists ("Classical Music for Winter Relaxing"). Search "beethoven sonata tempest": a full page of real recordings. Both screenshots saved.

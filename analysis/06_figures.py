@@ -1,8 +1,11 @@
 """Phase 6: static figures (PNG + SVG + JSON + CSV table view) for each.
 
 Reads  analysis/outputs/{step_ratios.csv, baseline.json, concentration.csv,
-       concentration_summary.json}
-Writes analysis/outputs/figures/fig{1,3,4}_*.{png,svg,json,csv}
+       concentration_summary.json, model/famous_floor_check.csv}
+Writes analysis/outputs/figures/fig{1,3,4,6}_*.{png,svg,json,csv}
+
+Fig. 6 depends on Phase 5 (analysis/05_model.py) having been run already --
+it plots that model's own floor-check gate results, not raw data.
 
 Colors follow the dataviz skill's validated default palette (categorical
 slots 1/2/3: blue #2a78d6, orange #eb6834, aqua #1baf7a; both pairs used
@@ -32,6 +35,7 @@ FIGDIR = OUT / "figures"
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
 INK, MUTED, GRID, BASELINE_INK = "#0b0b0b", "#898781", "#e1e0d9", "#c3c2b7"
 SURFACE = "#fcfcfb"
+GOOD, SERIOUS = "#0ca30c", "#ec835a"  # dataviz skill's fixed status palette (never themed)
 
 CANONICAL = {("op13", 2), ("op27no2", 1), ("op27no2", 3)}  # Pathetique II, Moonlight I & III
 PLATFORM = {("op31no2", 3)}  # Tempest III
@@ -151,7 +155,12 @@ def fig4_concentration() -> None:
     df["work_label"] = df["work"].map(work_labels)
     df["is_comparison"] = df["focus_label"].str.contains("comparison")
     # Roman-numeral tag only (e.g. "I", "III") -- short enough never to collide.
-    df["tag"] = np.where(df["is_comparison"], "I",
+    # Comparison movement isn't always I (Moonlight's is II, since I is itself
+    # famous there -- see 03_concentration.py's COMPARISON_MOVEMENT), so read
+    # the actual movement number out of the label instead of assuming 1.
+    ROMAN = {"1": "I", "2": "II", "3": "III", "4": "IV"}
+    comparison_num = df["focus_label"].str.extract(r"movement (\d+)")[0]
+    df["tag"] = np.where(df["is_comparison"], comparison_num.map(ROMAN),
                          df["focus_label"].str.extract(r"\b([IVX]+)\s*\(famous\)")[0])
 
     works_order = ["op13", "op31no2", "op27no2", "op2no3"]
@@ -171,15 +180,15 @@ def fig4_concentration() -> None:
 
     ax.set_xticks(list(x_base.values()), [work_labels[w] for w in works_order])
     ax.set_ylabel("HHI (sum of squared shares, within the collected sample)")
-    ax.set_title("Concentration across recordings: famous movement vs. movement 1\n"
-                 "Moonlight: n=3, not directly comparable to the n=8 groups", fontsize=12)
+    ax.set_title("Concentration across recordings: famous movement vs. that work's own baseline\n"
+                 "Moonlight's baseline is movement II, not I (I is itself famous there); n=6, not directly comparable to the n=8 groups", fontsize=12)
     ax.set_ylim(0, 1.2)
     ax.grid(axis="y", which="major")
     ax.set_axisbelow(True)
     for spine in ("top", "right"):
         ax.spines[spine].set_visible(False)
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=BLUE, label="movement 1 (comparison)"),
+    ax.legend(handles=[Patch(color=BLUE, label="comparison (ordinary movement)"),
                         Patch(color=AQUA, label="famous movement")], frameon=False, fontsize=8, loc="upper left")
     save(fig, "fig4_concentration")
 
@@ -189,11 +198,58 @@ def fig4_concentration() -> None:
     print(f"  fig4: {len(df)} (work, focus) groups plotted")
 
 
+def fig6_floor_check() -> None:
+    path = OUT / "model" / "famous_floor_check.csv"
+    if not path.exists():
+        print("  fig6: skipped -- analysis/outputs/model/famous_floor_check.csv not found "
+              "(run analysis/05_model.py first)")
+        return
+    fam = pd.read_csv(path).sort_values("ratio").reset_index(drop=True)
+    work_labels = {"op13": "Pathetique", "op31no2": "Tempest", "op27no2": "Moonlight", "op2no3": "Op. 2 No. 3"}
+    fam["label"] = fam.apply(lambda r: f"{r.pianist} ({work_labels[r.work]}, {r.step}, {r.ratio:.2g}x)", axis=1)
+    fam["color"] = np.where(fam["consistent"], GOOD, SERIOUS)
+
+    fig, ax = plt.subplots(figsize=(8.5, 7.3))
+    y = np.arange(len(fam))
+    ax.barh(y, fam["bound"] * 100, color=GRID, height=0.5, zorder=1)
+    ax.scatter(fam["share"] * 100, y, color=fam["color"], s=70, zorder=3,
+               edgecolor=INK, linewidth=0.6)
+    ax.set_yticks(y, fam["label"], fontsize=8)
+    ax.invert_yaxis()
+    ax.set_xlabel("Direct-entry share (%)")
+    n_consistent, n_total = int(fam["consistent"].sum()), len(fam)
+    ax.set_title(f"Model estimate vs. the algebraic floor, every famous rising step\n"
+                 f"{n_consistent}/{n_total} consistent -- remaining are documented exceptions, "
+                 f"not silent failures (see AI_LOG.md)", fontsize=11)
+    ax.grid(axis="x", which="major")
+    ax.set_axisbelow(True)
+    for spine in ("top", "right"):
+        ax.spines[spine].set_visible(False)
+    from matplotlib.patches import Patch
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[
+        Patch(color=GRID, label="algebraic floor (1 - 1/ratio) -- model-free, must hold if rho <= 1"),
+        Line2D([0], [0], marker="o", color="none", markerfacecolor=GOOD, markeredgecolor=INK,
+               markersize=8, label="estimate clears the floor"),
+        Line2D([0], [0], marker="o", color="none", markerfacecolor=SERIOUS, markeredgecolor=INK,
+               markersize=8, label="documented exception (see AI_LOG.md / README decisions log)"),
+    ], frameon=False, fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.09), ncol=1)
+    save(fig, "fig6_floor_check")
+
+    fam[["work", "pianist", "step", "ratio", "share", "bound", "consistent", "named_exception"]].to_csv(
+        FIGDIR / "fig6_floor_check.csv", index=False)
+    (FIGDIR / "fig6_floor_check.json").write_text(
+        fam[["work", "pianist", "step", "ratio", "share", "bound", "consistent", "named_exception"]]
+        .to_json(orient="records", indent=2))
+    print(f"  fig6: {n_consistent}/{n_total} consistent, plotted")
+
+
 def main() -> None:
     print("06_figures")
     fig1_step_ratios()
     fig3_direct_share()
     fig4_concentration()
+    fig6_floor_check()
     print(f"  wrote PNG+SVG+JSON+CSV for each figure to {FIGDIR.relative_to(ROOT)}/")
 
 

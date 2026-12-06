@@ -184,6 +184,24 @@
       "student_t_sds": 8.85
     },
     {
+      "recording_id": "op27no2_brendel",
+      "work": "op27no2",
+      "pianist": "Brendel",
+      "step": "1\u21922",
+      "ratio": 0.35649039942211747,
+      "normal_sds": -4.88,
+      "student_t_sds": -7.9
+    },
+    {
+      "recording_id": "op27no2_brendel",
+      "work": "op27no2",
+      "pianist": "Brendel",
+      "step": "2\u21923",
+      "ratio": 0.56506808297582,
+      "normal_sds": -2.39,
+      "student_t_sds": -3.9
+    },
+    {
       "recording_id": "op27no2_greco",
       "work": "op27no2",
       "pianist": "Greco",
@@ -218,6 +236,42 @@
       "ratio": 1.3877748064305482,
       "normal_sds": 2.46,
       "student_t_sds": 3.9
+    },
+    {
+      "recording_id": "op27no2_lewis",
+      "work": "op27no2",
+      "pianist": "Lewis",
+      "step": "1\u21922",
+      "ratio": 0.005138017752610699,
+      "normal_sds": -27.75,
+      "student_t_sds": -44.72
+    },
+    {
+      "recording_id": "op27no2_lewis",
+      "work": "op27no2",
+      "pianist": "Lewis",
+      "step": "2\u21923",
+      "ratio": 3.4747380877717835,
+      "normal_sds": 7.41,
+      "student_t_sds": 11.87
+    },
+    {
+      "recording_id": "op27no2_schiff",
+      "work": "op27no2",
+      "pianist": "Schiff",
+      "step": "1\u21922",
+      "ratio": 0.054665775342401635,
+      "normal_sds": -14.99,
+      "student_t_sds": -24.18
+    },
+    {
+      "recording_id": "op27no2_schiff",
+      "work": "op27no2",
+      "pianist": "Schiff",
+      "step": "2\u21923",
+      "ratio": 1.4600626153969656,
+      "normal_sds": 2.73,
+      "student_t_sds": 4.34
     },
     {
       "recording_id": "op31no2_barenboim",

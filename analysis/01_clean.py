@@ -97,7 +97,8 @@ def load_multi() -> pd.DataFrame:
     path = RAW / "multi_recordings.csv"
     raw = pd.read_csv(path, dtype=str, keep_default_na=False)
     df = raw.rename(columns={"duration": "duration", "plays": "plays_raw"}).copy()
-    df["album_year"] = df["album_year"].astype(int)
+    # "?" (Brendel 2010 disc, Schiff Vol. IV year) -> missing.
+    df["album_year"] = pd.to_numeric(df["album_year"].replace("?", np.nan)).astype("Int64")
     df["track"] = df["track"].astype(int)
     df["movement"] = df["movement"].astype(int)
     df["movement_title"] = ""

@@ -9,8 +9,9 @@ collected sample* for a work, never claimed as platform-wide (README
 "Ethics, terms of service, privacy"). Two comparisons, both within the
 same work where possible:
   - the famous movement (Pathétique II, Tempest III, Moonlight I & III)
-    vs. that work's movement 1, to see whether concentration is a
-    property of the famous movement specifically;
+    vs. that work's own non-famous movement (movement 1, except Moonlight
+    where movement 1 is itself famous -> movement 2 instead), to see
+    whether concentration is a property of the famous movement specifically;
   - Op. 2 No. 3 movement 1 (no famous movement in the work) as a
     cross-work baseline for "how concentrated is an ordinary movement".
 
@@ -38,6 +39,11 @@ FAMOUS_FOCUS = {
     "op27no2": [(1, "Moonlight I (famous)"), (3, "Moonlight III (famous)")],
 }
 COMPARISON_WORKS = ["op13", "op31no2", "op27no2", "op2no3"]
+# Non-famous movement to use as each work's within-work baseline. Normally
+# movement 1, but Moonlight's famous movements are I *and* III, so movement 1
+# would be identical to the "Moonlight I (famous)" row (no real comparison) --
+# movement II is Moonlight's only non-famous movement, so it stands in instead.
+COMPARISON_MOVEMENT = {"op27no2": 2}
 
 
 def gini(x: np.ndarray) -> float:
@@ -85,7 +91,8 @@ def main() -> None:
 
     rows, summaries = [], []
     for work in COMPARISON_WORKS:
-        g1 = focus_rows(df, work, 1, "movement 1 (comparison)")
+        cmp_mvt = COMPARISON_MOVEMENT.get(work, 1)
+        g1 = focus_rows(df, work, cmp_mvt, f"movement {cmp_mvt} (comparison)")
         rows.append(g1)
         summaries.append(summarize(g1))
         for movement, label in FAMOUS_FOCUS.get(work, []):

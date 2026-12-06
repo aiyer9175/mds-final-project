@@ -1,0 +1,60 @@
+{
+  "sampling_gate": {
+    "divergences": 0,
+    "max_rhat": 1.0006572584139652,
+    "min_ess": 8884.341605884716
+  },
+  "floor_check": {
+    "n_consistent": 10,
+    "n_total": 18,
+    "named_exceptions": {
+      "op13_schiff|1\u21922": "near-miss, confirmed stable under 3x more draws",
+      "op31no2_gould|2\u21923": "near-miss, confirmed stable under 3x more draws",
+      "op27no2_schiff|2\u21923": "Moonlight, still inconsistent at n=6 (near-miss)",
+      "op27no2_barenboim|2\u21923": "Moonlight, still inconsistent at n=6",
+      "op27no2_lewis|2\u21923": "Moonlight, still inconsistent at n=6",
+      "op13_gould|1\u21922": "extreme-outlier recording, improved but not closed by tau_R split",
+      "op13_levit|1\u21922": "extreme-outlier recording, improved but not closed by tau_R split",
+      "op31no2_schiff|2\u21923": "extreme-outlier recording (110x), improved but not closed by tau_R split"
+    }
+  },
+  "posterior_predictive_check": {
+    "coverage_89pct": 0.8888888888888888,
+    "bayes_p_value_max": 0.19025,
+    "observed_mean": 2.414145131305834,
+    "observed_max": 110.72668518393063
+  },
+  "excluded_both_censored_note": "3 rows (all Hewitt, Op. 2 No. 3) have both sides of the step censored (<1000 plays each) and carry no usable bound -- the true ratio could be anywhere from near-0 to very large, so there is nothing to constrain a censored-likelihood term with. Excluded from the fit entirely, same as every increment before this one; the other 3 one-sided censored rows (Hewitt's Pathetique x2, Papadopoulos's Tempest I->II) ARE now modeled via a survival/CDF Potential rather than dropped.",
+  "parameters": {
+    "rho": {
+      "mean": 0.8851095510039007,
+      "sd": 0.007256557378272539,
+      "eti89_lb": 0.8732722953713165,
+      "eti89_ub": 0.8964886471921805
+    },
+    "tau_M": {
+      "mean": 0.15904679687107712,
+      "sd": 0.04649118499210561,
+      "eti89_lb": 0.09405001101611976,
+      "eti89_ub": 0.23983447591708687
+    },
+    "tau_R_ordinary": {
+      "mean": 0.7178086086896357,
+      "sd": 0.16652616974492443,
+      "eti89_lb": 0.4599981417095708,
+      "eti89_ub": 0.9838236716497294
+    },
+    "tau_R_famous": {
+      "mean": 1.130723542524888,
+      "sd": 0.16917818389870248,
+      "eti89_lb": 0.8730746211369685,
+      "eti89_ub": 1.416282551570964
+    },
+    "cv": {
+      "mean": 0.44225340877936836,
+      "sd": 0.018434888722149358,
+      "eti89_lb": 0.4134878111253858,
+      "eti89_ub": 0.4725529821264541
+    }
+  }
+}

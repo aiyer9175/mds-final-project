@@ -21,8 +21,11 @@ op22_barenboim,op22,Barenboim,major,4,280442.0,False,False,False
 op26_barenboim,op26,Barenboim,major,4,268240.0,False,False,False
 op27no1_barenboim,op27no1,Barenboim,major,4,320867.0,False,False,False
 op27no2_barenboim,op27no2,Barenboim,major,3,48694956.0,False,False,False
+op27no2_brendel,op27no2,Brendel,major,3,1428664.0,False,False,False
 op27no2_greco,op27no2,Greco,independent,3,4206.0,False,False,True
 op27no2_levit,op27no2,Levit,major,3,20728567.0,False,False,False
+op27no2_lewis,op27no2,Lewis,independent,3,255088453.0,False,False,False
+op27no2_schiff,op27no2,Schiff,independent,3,683627.0,False,False,False
 op28_barenboim,op28,Barenboim,major,4,335799.0,False,False,False
 op2no1_barenboim,op2no1,Barenboim,major,4,3059726.0,False,False,False
 op2no2_barenboim,op2no2,Barenboim,major,4,1004119.0,False,False,False

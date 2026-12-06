@@ -14,7 +14,7 @@ No Spotify data was collected by automation. Screenshots of every page used are 
 
 ## `processed/tracks.parquet` / `tracks.csv`
 
-Built by `analysis/01_clean.py`. One row per movement of one recording. 173 rows, 54 recordings (Levit's Moonlight added 2026-12-05 to fix Phase 3's n=2 problem for Op. 27 No. 2).
+Built by `analysis/01_clean.py`. One row per movement of one recording. 182 rows, 57 recordings (Levit's, Schiff's, Brendel's and Lewis's Moonlight added 2026-12-05 to fix Phase 3's n=2 problem for Op. 27 No. 2; now n=6: Barenboim, Brendel, Greco, Levit, Lewis, Schiff. Korevaar not on Spotify; Lewis substituted).
 
 | Column | Type | Meaning |
 |---|---|---|
