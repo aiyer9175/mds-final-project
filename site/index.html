@@ -221,6 +221,20 @@
   </details>
 
   <details class="model-explainer">
+    <summary>What does "partial pooling" mean? (click to expand)</summary>
+    <p>Imagine estimating how generous each of several waiters is with the bill, from the tables they've served. A
+      waiter who's only served 3 tables could look unusually generous or stingy just from bad luck — small samples
+      swing a lot. <strong>Partial pooling</strong> nudges each waiter's estimate toward the overall average across
+      every waiter, by an amount the data itself decides: waiters with only a few tables get pulled toward the group
+      average more, waiters with many tables are trusted mostly on their own numbers.</p>
+    <p>The model uses the same idea for every movement and every recording: rather than estimating each one's spike
+      size entirely on its own, it shares information across similar cases, with the strength of that sharing learned
+      from how much the data actually varies. This cuts both ways — it's exactly why Moonlight, with only 6
+      recordings against Pathétique's and Tempest's 7–8, needs an unusually strong signal of its own to pull free of
+      the shared "typical famous movement" average that Pathétique's and Tempest's larger samples mostly set.</p>
+  </details>
+
+  <details class="model-explainer">
     <summary>What does "Bayesian model" mean here? (click to expand)</summary>
     <p>A sonata's movements aren't listened to independently: some listeners who start at the first movement simply
       <strong>carry over</strong> to the next one, while others arrive at one specific movement on its own —
