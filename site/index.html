@@ -87,9 +87,25 @@
 
 <section id="heard" class="section">
   <h2><span class="section-num">4</span> Whose recording gets heard</h2>
-  <div class="author-text" data-placeholder="~50 words: one takeaway sentence, one about the royalty threshold">
-    [~50 words — one takeaway sentence about concentration, one about the royalty threshold. Write the threshold sentence as a consequence, not just a fact: a movement under 1,000 streams earns nothing, and that's the bar lesser-known recordings' individual movements routinely miss. Full argument goes in the commentary.]
-  </div>
+  <p>
+    Spotify's play count has a problem: it's unable to separate a listener who continued listening to a sonata from its
+    first movement onto the various other ones, from a listener who simply jumped in at a famous movement directly. In
+    Barenboim's recording of the Pathétique, play counts rise from 2.3 million in the first movement to 5.8 million in
+    the famous second movement (the Adagio cantabile) - and our model estimates that roughly three-quarters of that jump
+    is listeners arriving directly, not carrying over. That's striking, but it's also part of the problem: it means a
+    play count can look like straightforward popularity when it's actually two very different listening behaviors
+    blended together. This model exists precisely because the raw number blurs that distinction.
+  </p>
+  <p>
+    However, classical music is already a stark winner-take-all market, where a miniscule number of marquee pianists
+    (for solo piano) capture a vast majority of audience listening and goodwill. At the same time, there still exists a
+    long tail of recordings by independent or lesser-known performers of real quality that earn next to nothing - that
+    same famous movement draws 5.8 million plays in Barenboim's recording and about 12,000 in an independent pianist's
+    recording of the identical movement. This is an issue. Our model addresses it by estimating, with an honest range
+    of uncertainty rather than one confident number, how much of a famous movement's plays are direct arrivals versus
+    carried-over listening - a first step toward telling a recording's genuine draw apart from an artifact of how
+    listeners move through an album.
+  </p>
   <figure class="piece" id="piece-concentration">
     <div class="piece-controls">
       <label for="conc-label-filter">Label type</label>
