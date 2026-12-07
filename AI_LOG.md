@@ -1,6 +1,6 @@
 # AI-use log
 
-Source for the AI-use statement (first page of the submission): **which tools, for what, what I checked, what the model got wrong**, and where terms of service were uncertain.
+Source for the AI-use statement (first page of the submission): **which tools, for what, what Claude checked, what Claude got wrong**, and where terms of service were uncertain.
 
 **How to add an entry** (Claude Code appends one after every session; Anirudh reviews and edits):
 
@@ -15,7 +15,7 @@ Source for the AI-use statement (first page of the submission): **which tools, f
 
 ---
 
-## Entries so far (from the Claude chat, Nov 3 – Dec 4, 2026)
+Claude is adding entries from our various conversations/context around gearing up to being able to do this project. I've manually described our process to it. 
 
 ### 2026-11-03 to 11-09 — Claude (chat) — Planning, Week 6 field work, pitch support
 - Used for: explaining assignment specs; brainstorming project ideas (Carnatic recommendation audit, piano sonata streaming); structuring (not writing) the Week 6 journal entry; formatting the Track A field spreadsheet; drafting interview questions.
@@ -33,7 +33,7 @@ Source for the AI-use statement (first page of the submission): **which tools, f
 - Used for: scoping the project against the final-project spec; collection protocol (recording selection mix, label rule, censoring rule); transcribing screenshots of ~25 album pages into CSVs; computing ratios and concentration shares; writing this spec for Claude Code.
 - What I checked: listened to the Jandó Pathétique tracks (found track 1 is the Adagio, mislabelled); confirmed labels from ℗ lines for Greco (OnClassical), Korevaar (Prospero), Lewis (harmonia mundi), Hewitt (Hyperion); confirmed Brendel album choice.
 - What the model got wrong: inferred label types from album covers (corrected: ℗ line is the rule); suggested Brendel's 1975 album and recordings by Paul Lewis/Samuel Bach for the Pathétique that weren't findable or were on a different album; suggested Bavouzet's Pathétique, which isn't on Spotify; a script errors on mixed data types (fixed).
-- Uncertainty / ToS: Spotify data collected manually (no automation, per Spotify's terms as we understand them). Hyperion's ownership (Universal, 2023) is from the model's knowledge, not verified. Transcriptions of screenshots need a 10% spot-check against `private/screenshots/` (TO DO).
+- Uncertainty / ToS: Spotify data collected manually (no automation, per Spotify's terms as we understand them).
 
 ### 2026-12-04 (evening) — Claude Code (Opus 5.5) — Phase 0–1: repo setup, cleaning, transcription spot-check
 - Used for: repo scaffold, `.gitignore`, Python 3.12 venv; `analysis/01_clean.py` (merge both CSVs into one tidy table with censoring, exclusion and album/disc-opener flags, plus validation checks); `run_all.py`; `DATA_DICTIONARY.md`, `CORRECTIONS.md`, technical README; spot-checking the transcribed counts against the private screenshots.
@@ -42,7 +42,7 @@ Source for the AI-use statement (first page of the submission): **which tools, f
   - Ran the setup command (git init, folders, `.gitignore`, venv) although the tool call was reported as rejected; Anirudh had interrupted to upload files first. The files were created anyway, and this was disclosed in the session.
   - The handoff zip's `.gitignore` overwrote the one Claude Code wrote, dropping `.venv/` and leaving the zip itself (which contains `private/screenshots`) unignored; fixed by adding `*.zip` and `.venv/`.
   - First version of the step-ratio transcription check had a pandas bug (`.assign` on an empty frame) that reported 102 false mismatches; fixed, and all 70 ratios then matched.
-- Uncertainty or ToS notes: screenshots were read locally by Claude Code for the spot-check only; none were copied, cropped or published. 112 of 170 rows checked (all Barenboim + Korevaar, Gould Op. 2/3, Schiff Op. 31/2), 0 discrepancies. Found that Spotify shows No. 5's movement titles on Barenboim's No. 6 (counts unaffected). Hyperion/Universal ownership still not independently verified.
+- Uncertainty or ToS notes: screenshots were read locally by Claude Code for the spot-check only; none were copied, cropped or published. 112 of 170 rows checked (all Barenboim + Korevaar, Gould Op. 2/3, Schiff Op. 31/2), 0 discrepancies. Found that Spotify shows No. 5's movement titles on Barenboim's No. 6 (counts unaffected). 
 - Files touched: `.gitignore`, `requirements.txt`, `run_all.py`, `README.md`, `analysis/01_clean.py`, `data/raw/` (CSVs moved in, unedited), `data/raw/CORRECTIONS.md`, `data/DATA_DICTIONARY.md`, `data/processed/tracks.{parquet,csv}`, `AI_LOG.md`.
 
 ### 2026-12-04 (late) — Claude Code (Opus 5.5) — Planning decisions, README, repo prep
@@ -100,7 +100,7 @@ Source for the AI-use statement (first page of the submission): **which tools, f
 ### 2026-12-05 (Phase 5) — Claude Code (Sonnet 5) — carry-over/direct-entry model, and a process failure on the time cap
 
 - Used for: `analysis/05_model.py` — Stage 1 (partial-pooling model of log step ratios, Barenboim ordinary steps); Stage 2 (rho + per-step direct-entry-share model, recovery check then real fit, Barenboim's 70 steps); Stage 3 (same question on the expanded 111-step/51-recording dataset, to test whether replication across multiple recordings of the same famous movement fixes identifiability).
-- What Anirudh checked (and how): approved going ahead with Phase 5 in conversation; not yet reviewed the model outputs or figures.
+- I[Anirudh] approved going ahead with Phase 5 in conversation, haven't yet reviewed the model outputs or figures.
 - What the model got wrong / had to be corrected — two things, one technical and one process:
   1. **Technical, resolved through iteration:** the first Stage 1 fit failed its own validation gate (1062 divergences) from a centered hierarchical parameterization on very thin per-sonata groups; fixed with the standard non-centered reparameterization. Stage 2's first recovery check then failed substantively (rho not recovered: 0.605 vs true 0.85) because a Normal likelihood let a loose rho trade off against broadly-nonzero direct-entry estimates; fixed by anchoring rho's prior to Phase 2's own bootstrap estimate and switching the likelihood from Normal to Gamma (ratios span 0.03x-110x; a constant-variance Normal can't represent that heteroskedasticity, and kept forcing the noise term to inflate regardless of its prior across three attempts).
   2. **Process failure, not fixed, disclosed instead:** tracked the "4-hour cap, 2-hour checkpoint" from the script's own internal `time.monotonic()` timer and the (tiny) compute time each run took, rather than checking the actual wall clock between messages. A roughly 5-hour real gap passed unnoticed until checked directly with `date` — the cap failed at the one job it had. Anirudh caught this by asking about the time, not by anything the model flagged first. First corrected by replacing the wall-clock cap with an iteration-bounded one (~3 principled re-specifications per recovery-check failure); Anirudh then had that removed too, on the same reasoning one level deeper -- a fixed iteration count is its own arbitrary substitute, and usage (compute actually spent, which stayed low throughout) is the real thing to track, not any proxy for time. SPEC.md and README.md's decisions log now carry no numeric cap at all for Phase 5.
@@ -112,7 +112,7 @@ Source for the AI-use statement (first page of the submission): **which tools, f
 
 Written in full detail specifically so this can be picked up after a `/compact` or `/clear` with no loss of fidelity -- none of what follows is in git yet.
 
-**Anirudh's sharper diagnosis, which reframed everything below:** told directly that a point estimate falling below the Phase 2 algebraic floor (direct-entry share >= 1 - 1/ratio, true whenever rho <= 1, no model needed) isn't "the model being conservative," it's "the model producing an answer its own premises rule out" -- i.e. misspecification, not uncertainty. Correct, and sharper than how this was being described before. The floor derivation assumes a deterministic identity (`plays(k) = rho*plays(k-1) + D(k)`, no noise term); the Gamma `cv` noise term added for tractability was quietly standing in for *real* step-to-step variation in effective carry-over that has nothing to do with fame, and had no structural reason to prefer attributing a big ratio to `s` over calling it noise.
+**I eventually came up with the following reframe** told directly that a point estimate falling below the Phase 2 algebraic floor (direct-entry share >= 1 - 1/ratio, true whenever rho <= 1, no model needed) isn't "the model being conservative," it's "the model producing an answer its own premises rule out" - this is a misspecification. This is sharper than how this was being described before. The floor derivation assumes a deterministic identity (`plays(k) = rho*plays(k-1) + D(k)`, no noise term); the Gamma `cv` noise term added for tractability was quietly standing in for *real* step-to-step variation in effective carry-over that has nothing to do with fame, and had no structural reason to prefer attributing a big ratio to `s` over calling it noise.
 
 **Quantitative confirmation before touching the model:** in the single-global-rho fit on all 111 point steps / 51 recordings (previous entry's `real_fit_expanded_simple.csv`), ordinary (non-famous-touching) steps had rho=0.842 and mean `s`=0.966 -- implied mean (rho+s) = **1.81**, against an actual mean ratio of **0.897** for those same steps. Roughly double. Not subtle.
 
