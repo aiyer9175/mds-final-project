@@ -192,6 +192,20 @@
   </ol>
 
   <details class="model-explainer">
+    <summary>What does "cluster bootstrap over sonatas" mean? (click to expand)</summary>
+    <p>Think of each of Barenboim's 32 sonatas as one classroom, and each movement-to-movement step inside it as one
+      student's answer. Students in the same classroom tend to agree with each other more than students in different
+      classrooms do, since they're all reacting to the same lesson — in this case, the same recording, the same
+      pianist, the same album. Treating every step as its own independent data point would overstate how much
+      information there really is. A <strong>cluster bootstrap</strong> instead resamples whole classrooms — whole
+      sonatas, with all of their steps kept together — thousands of times, and recomputes the typical ("baseline")
+      step ratio each time. The spread across those 10,000 recomputed baselines is the confidence interval reported
+      on this page (median ≈89%).</p>
+    <p>That same baseline is also where the model below starts from: rather than re-estimating the ordinary carry-over
+      rate from scratch, it's anchored to this already-validated number.</p>
+  </details>
+
+  <details class="model-explainer">
     <summary>What does "Bayesian model" mean here? (click to expand)</summary>
     <p>A sonata's movements aren't listened to independently: some listeners who start at the first movement simply
       <strong>carry over</strong> to the next one, while others arrive at one specific movement on its own —
