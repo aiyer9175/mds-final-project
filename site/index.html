@@ -240,6 +240,21 @@
         model-free floor. Green clears it; orange is a documented case the model didn't fully resolve — see
         <a href="https://github.com/aiyer9175/mds-final-project/blob/main/AI_LOG.md">AI_LOG.md</a> for why, case by case.</figcaption>
     </figure>
+    <p>The <strong>algebraic floor</strong> (the gray reference bar) needs no model at all: if a carried-over listener
+      from the movement before can account for at most one counted play (carry-over ≤100%), then a movement whose
+      plays rose by some factor must have gotten at least <code>1 − 1/factor</code> of its plays from somewhere else
+      — direct entry. It's just arithmetic on the observed counts. The <strong>model estimate</strong> (the dot) is a
+      separate, independent number: the model's own best guess at that same step's direct-entry share, worked out by
+      pooling patterns across every other step and movement. When the dot clears the bar, the model's independent
+      reasoning agrees with what the raw numbers alone already guarantee. When it doesn't, the floor isn't in
+      question — it's pure algebra — so a shortfall means the model's structure, not the data, is the limitation.</p>
+    <p>Schiff's Tempest finale is the clearest example: that recording's finale has 110.7 times the plays of the
+      movement before it, so the floor requires at least 99.1% direct entry — all but a sliver of that movement's
+      plays had to start right there. The model's own estimate for that step lands at 70.7%, meaningfully short of
+      what the arithmetic demands. This isn't a case the model got subtly wrong; it's one of three "extreme-outlier"
+      steps (alongside Levit's and Gould's Pathétique recordings) that stayed unresolved even after the model's
+      structure was specifically revised to separate famous-movement spikes from ordinary ones — a single
+      viral-sized jump in one recording is still a harder pattern to fit than the model, as built, can fully absorb.</p>
   </details>
 
   <div class="downloads">
