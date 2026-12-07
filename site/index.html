@@ -206,6 +206,21 @@
   </details>
 
   <details class="model-explainer">
+    <summary>What does "HHI" mean? (click to expand)</summary>
+    <p>The <strong>Herfindahl-Hirschman Index</strong> is an economics measure of how concentrated a market is among
+      its players. Give every recording in the sample its share of that movement's plays (a number between 0 and 1),
+      square each share, then add the squares up. If plays split evenly across many recordings, every share is small,
+      and squaring a small number makes it smaller still, so the sum stays low. If one recording holds almost
+      everything, its share is close to 1, and squaring a number that close to 1 barely shrinks it, so the sum stays
+      high. HHI ranges from near 0 (many recordings splitting plays evenly) up to 1 (a single recording holding all of
+      them) — the squaring is what makes it sensitive to one or two recordings dominating, rather than just counting
+      how many recordings exist.</p>
+    <p>Used throughout section 4's concentration chart (and the <code>concentration.csv</code> download) alongside
+      <strong>Gini</strong>, a related but differently-weighted concentration measure — both are reported side by side
+      so neither one's particular blind spot gets mistaken for the whole story.</p>
+  </details>
+
+  <details class="model-explainer">
     <summary>What does "Bayesian model" mean here? (click to expand)</summary>
     <p>A sonata's movements aren't listened to independently: some listeners who start at the first movement simply
       <strong>carry over</strong> to the next one, while others arrive at one specific movement on its own —
