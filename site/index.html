@@ -11,13 +11,15 @@
 <body>
 
 <nav class="toc" aria-label="Section navigation">
-  <a href="#practice-room">1</a>
-  <a href="#expect">2</a>
-  <a href="#breaks">3</a>
-  <a href="#heard">4</a>
-  <a href="#counts">5</a>
-  <a href="#cant-tell">6</a>
-  <a href="#method">7</a>
+  <a href="#intro">1</a>
+  <a href="#practice-room">2</a>
+  <a href="#expect">3</a>
+  <a href="#breaks">4</a>
+  <a href="#heard">5</a>
+  <a href="#counts">6</a>
+  <a href="#cant-tell">7</a>
+  <a href="#method">8</a>
+  <a href="#extensions">9</a>
 </nav>
 
 <header id="top" class="section header-section">
@@ -32,8 +34,66 @@
   <p class="byline">By Anirudh Iyer · data collected 4–5 Dec 2026</p>
 </header>
 
+<section id="intro" class="section">
+  <h2><span class="section-num">1</span> Introduction: Let's first address a potential misconception. Could this be a circular problem?</h2>
+  <p>
+    <em>"Famous movements are famous because people recognize them and search for them. Of course people start
+    there. Isn't that trivial, or even circular?"</em>
+  </p>
+  <p>Here's how we address it.</p>
+  <p>
+    Recognition explains which movement people go to directly. We don't claim to discover recognition.
+  </p>
+  <p>
+    We don't start by calling a movement "famous" because its plays rose — that would be circular. We define fame
+    independently, from compilation appearances and a nickname rule, set before looking at the play counts, then
+    test which steps that independent rule actually predicts, misses included, such as Sonata No. 13's second
+    movement rising only 1.20×.
+  </p>
+  <p>
+    We then estimate carry-over from ordinary steps, not just the famous ones. Only one assumption is required: that
+    no more than 100% of listeners can carry over.
+  </p>
+  <p>Recognition alone doesn't predict what we actually find:</p>
+  <div class="table-wrap">
+    <table class="findings-table">
+      <thead>
+        <tr><th>Finding</th><th>Why recognition can't explain it</th><th>The concept behind it</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Size of the share: at least 60% of Barenboim's Adagio plays, 96% of Levit's Pathétique plays, and 99%
+            of Schiff's "Tempest" plays are direct arrivals, not carry-over.</td>
+          <td>Raw plays can't show this, because later movements also get listeners carrying over too — you need a
+            baseline of how many would have continued anyway.</td>
+          <td>Carry-over is the "what if nobody started there" comparison.</td>
+        </tr>
+        <tr>
+          <td>The same music varies hugely by recording: Pathétique II from 1.6× to 24×; "Tempest" III from 1.8× to
+            111×.</td>
+          <td>Recognition would say fame belongs to the music, so the same movement should rise by a similar amount
+            everywhere. It doesn't.</td>
+          <td>Fame decides which movement; something about the recording or platform (playlists, search ranking,
+            radio) decides which recording.</td>
+        </tr>
+        <tr>
+          <td>The platform filters recognition: search works by nickname, not catalog number; Jandó's mislabeled
+            track holds 7M plays under the wrong title.</td>
+          <td>What isn't named well isn't found, and mislabeled plays are credited to the wrong music.</td>
+          <td>This linked problem of credit and earnings capacity is discussed further below.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="author-text" data-placeholder="playlist hypothesis: an all-Beethoven playlist vs. a selected-sonatas playlist (e.g. a [3, 5, 8] mix) vs. a single-work playlist (e.g. just No. 8) -- we don't have playlist-level data, so this is explicitly a hypothesis, not a finding">
+    [playlist hypothesis — your own reasoning on why an all-Beethoven playlist, a selected-sonatas playlist like
+    [3, 5, 8], and a single-work playlist like [Beethoven 8] would differ; flag clearly that this is a hypothesis,
+    since there's no playlist-level data in this project to test it against.]
+  </p>
+</section>
+
 <section id="practice-room" class="section">
-  <h2><span class="section-num">1</span> The practice room</h2>
+  <h2><span class="section-num">2</span> The practice room</h2>
   <p>
     Attempting to solve this problem was inspired by my personal experiences as a pianist. The reason I'm studying
     piano and math was because from a young-ish age, I internalized a negative sentiment: "being a talented musician
@@ -53,7 +113,7 @@
 </section>
 
 <section id="expect" class="section">
-  <h2><span class="section-num">2</span> What you'd expect</h2>
+  <h2><span class="section-num">3</span> What you'd expect</h2>
   <p>
     The data should look like a YouTube retention curve or an ad funnel, where listeners press play at movement I
     and drop off at some steady rate with each movement. To test, divide each movement's plays by the movement
@@ -77,7 +137,7 @@
 </section>
 
 <section id="breaks" class="section">
-  <h2><span class="section-num">3</span> Where it breaks</h2>
+  <h2><span class="section-num">4</span> Where it breaks</h2>
   <p>
     So, throughout a majority of Beethoven sonatas, we see that plays fall a little at each movement. The typical
     carryover between movements is around 89%, as evidenced by the default setting on the site — the same pattern
@@ -112,7 +172,7 @@
 </section>
 
 <section id="heard" class="section">
-  <h2><span class="section-num">4</span> Whose recording gets heard</h2>
+  <h2><span class="section-num">5</span> Whose recording gets heard</h2>
   <p>
     Spotify's play count has a problem: it's unable to separate a listener who continued listening to a sonata from its
     first movement onto the various other ones, from a listener who simply jumped in at a famous movement directly. In
@@ -151,7 +211,7 @@
 </section>
 
 <section id="counts" class="section">
-  <h2><span class="section-num">5</span> What a stream counts</h2>
+  <h2><span class="section-num">6</span> What a stream counts</h2>
   <figure class="piece" id="piece-calculator">
     <div class="piece-controls">
       <label for="calc-work">Sonata</label>
@@ -170,7 +230,7 @@
 </section>
 
 <section id="cant-tell" class="section">
-  <h2><span class="section-num">6</span> What this can't tell us</h2>
+  <h2><span class="section-num">7</span> What this can't tell us</h2>
   <p>
     This model is still unable to cleanly separate carryover from direct entry at every possible step. This leaves us
     with specific spikes like at the Moonlight sonata — Barenboim's recording needs a direct-entry share of at least
@@ -184,7 +244,7 @@
 </section>
 
 <section id="method" class="section">
-  <h2><span class="section-num">7</span> Data &amp; method</h2>
+  <h2><span class="section-num">8</span> Data &amp; method</h2>
   <ol class="method-steps">
     <li><strong>Collect.</strong> Movement-level play counts read by hand from the Spotify desktop app's album page, for Daniel Barenboim's complete 1984 recording of all 32 sonatas plus 20+ other recordings of four works. Screenshots kept privately as evidence; transcribed numbers published.</li>
     <li><strong>Clean &amp; describe.</strong> Movement-to-movement step ratios, an ordinary-step baseline (cluster bootstrap over sonatas), and a model-free lower bound on direct entry for any step that rises.</li>
@@ -215,7 +275,7 @@
       high. HHI ranges from near 0 (many recordings splitting plays evenly) up to 1 (a single recording holding all of
       them) — the squaring is what makes it sensitive to one or two recordings dominating, rather than just counting
       how many recordings exist.</p>
-    <p>Used throughout section 4's concentration chart (and the <code>concentration.csv</code> download) alongside
+    <p>Used throughout the "whose recording gets heard" section's concentration chart (and the <code>concentration.csv</code> download) alongside
       <strong>Gini</strong>, a related but differently-weighted concentration measure — both are reported side by side
       so neither one's particular blind spot gets mistaken for the whole story.</p>
   </details>
@@ -282,6 +342,35 @@
   </div>
   <p class="repo-link">Full data, code, and processing decisions: <a href="https://github.com/aiyer9175/mds-final-project">github.com/aiyer9175/mds-final-project</a></p>
   <p class="ai-note">AI tools were used in building this project (data cleaning, analysis code, this site's structure). The full log, including errors caught and corrected, is in the repo's <a href="https://github.com/aiyer9175/mds-final-project/blob/main/AI_LOG.md">AI_LOG.md</a>; the AI-use statement is in the written commentary.</p>
+</section>
+
+<section id="extensions" class="section">
+  <h2><span class="section-num">9</span> Future projects, potential extensions of this idea</h2>
+  <p>
+    One extension worth exploring is diving deep into scores and audio qualities of performances, using more
+    complicated ML, to try to model popularity, or a potential "explosion capacity," for certain underrated
+    performers' performances of certain pieces. There are frequently videos on YouTube with six-figure view counts
+    for somewhat prominent pieces that aren't played by a top pianist — but that's not the case on Spotify. Whether
+    this is better framed as a YouTube-vs-Spotify comparison or addressed within Spotify alone is still up in the
+    air.
+  </p>
+  <p>
+    This platform issue holds large because Spotify's classical browsing is mostly text search and similar-looking
+    album art — there's nothing to stumble onto the way YouTube's thumbnail-driven, visually differentiated scroll
+    invites. Additionally, a performance is one whole, shareable unit on YouTube, but gets split into separate
+    movement-tracks on Spotify, so even a great performance's plays get fragmented the same way this entire project
+    describes. My theory from spending a critical mass of time on all sorts of social media is that the algorithms
+    themselves work differently: YouTube surfaces content across genre lines by engagement, regardless of
+    classical-world reputation, while Spotify leans on search, curated playlists, and artist radio, all of which
+    skew toward names and labels that are already known. Instagram is totally different to all of these, for
+    example — I think they index heavily on click-through rate, testing a bunch of different topics on you to see
+    how long you're on those videos. This spray-test approach isn't really there for the other platforms.
+    Additionally, we have an audience problem, which is that the audiences themselves aren't the same: YouTube's
+    classical viewers include a lot of casual arrivals via recommendation or shares, drawn by the spectacle itself,
+    while Spotify's classical listeners are more self-selected — people specifically searching the catalog — and
+    default to known names.
+  </p>
+  <p>Something like a "boom percentage," almost.</p>
 </section>
 
 <footer class="site-footer">
