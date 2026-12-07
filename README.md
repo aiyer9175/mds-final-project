@@ -237,7 +237,7 @@ The raw CSVs are unchanged (byte-identical to the files as delivered).
 
 ## AI use
 
-AI tools were used for code, data cleaning and documentation; the analytical writing is the author's own. Every session is logged in [`AI_LOG.md`](AI_LOG.md), including errors the tools made.
+AI tools were used for code, data cleaning and documentation. Every session is logged in [`AI_LOG.md`](AI_LOG.md), including errors the tools made.
 
 ## Status
 
